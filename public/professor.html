@@ -13,7 +13,6 @@
 
     <div id="dashboardContainer" style="display:block;">
         
-        <!-- MENU LATERAL (SIDEBAR) UNIFICADO -->
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h3>Portal SUAP</h3>
@@ -38,19 +37,15 @@
             </div>
         </aside>
 
-        <!-- ÁREA DE CONTEÚDO PRINCIPAL (À DIREITA DO MENU) -->
         <main class="content-area">
 
-            <!-- T4.1: Consulta do Professor -->
             <section class="filtro-secao" aria-label="Selecionar docente">
                 <label for="filtroDocente">Selecione o Docente:</label>
                 <select id="filtroDocente">
                     <option value="">-- Escolha um professor --</option>
-                    <!-- TODO Fase 4: popular via SUAP -->
                 </select>
             </section>
 
-            <!-- GRADE HORÁRIA DO DOCENTE -->
             <div class="grade-container-branca">
                 <h2 id="tituloGradeProfessor">Grade Consolidada do Docente</h2>
                 <div class="tabela-container">
@@ -66,13 +61,12 @@
                             </tr>
                         </thead>
                         <tbody id="corpoTabelaProfessor">
-                            <tr><td colspan="6" style="color:#999;padding:20px;">Selecione um docente para ver a grade. (Fase 4)</td></tr>
+                            <tr><td colspan="6" style="color:#999;padding:20px;">Selecione um docente para ver a grade.</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- T4.2: Mapa de Alocação de Salas -->
             <div class="grade-container-branca">
                 <h2>Mapa de Alocação de Salas (Ocupação Física)</h2>
                 <div class="tabela-container">
@@ -86,13 +80,11 @@
                             </tr>
                         </thead>
                         <tbody id="corpoMapaSalas">
-                            <!-- Linhas injetadas dinamicamente pelo arquivo professor.js -->
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- T4.3: Exportar/Imprimir Grade -->
             <button type="button" id="btnImprimirHorario" class="btn-imprimir">🖨️ Imprimir Horário</button>
 
         </main>
@@ -100,35 +92,5 @@
   
     <script src="js/comum.js"></script>
     <script src="js/professor.js"></script>
-    
-    <!-- Script para ativar o comportamento de clique deste menu lateral -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const itensMenu = document.querySelectorAll('.menu-item');
-            itensMenu.forEach(item => {
-                item.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetPainel = this.getAttribute('data-target');
-                    const perfilUsuario = sessionStorage.getItem('perfil');
-
-                    if (targetPainel === 'professor') {
-                        if (perfilUsuario === 'Professor' || perfilUsuario === 'Servidor') {
-                            window.location.href = 'professor.html';
-                        } else {
-                            alert('Acesso negado: Este painel é restrito para Professores.');
-                        }
-                    } else if (targetPainel === 'servidor') {
-                        if (perfilUsuario === 'Servidor') {
-                            window.location.href = 'adm.html';
-                        } else {
-                            alert('Acesso negado: Este painel é de uso exclusivo da equipe de Servidores.');
-                        }
-                    } else if (targetPainel === 'aluno') {
-                        window.location.href = 'index.html';
-                    }
-                });
-            });
-        });
-    </script>
 </body>
 </html>

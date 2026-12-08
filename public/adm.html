@@ -13,7 +13,6 @@
 
     <div id="dashboardContainer" style="display:block;">
         
-        <!-- MENU LATERAL (SIDEBAR) UNIFICADO -->
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h3>Portal SUAP</h3>
@@ -22,10 +21,10 @@
             </div>
             
             <nav class="sidebar-menu">
-                <a href="#" class="menu-item" data-target="aluno">
+                <a href="index.html" class="menu-item" data-target="aluno">
                     📊 Meu Horário
                 </a>
-                <a href="#" class="menu-item" data-target="professor">
+                <a href="professor.html" class="menu-item" data-target="professor">
                     👨‍🏫 Painel Professor
                 </a>
                 <a href="#" class="menu-item active" data-target="servidor">
@@ -38,155 +37,157 @@
             </div>
         </aside>
 
-        <!-- ÁREA DE CONTEÚDO PRINCIPAL (À DIREITA DO MENU) -->
         <main class="content-area">
-
-            <!-- T5.1: Painel Administrativo (atalhos e contadores) -->
-            <section class="cards-resumo">
-                <div class="card-resumo">
-                    <span class="card-numero">4</span>
-                    <span class="card-label">Cursos ativos</span>
+            <div class="resumo-grid">
+                <div class="resumo-card">
+                    <span class="numero">Turmas</span>
+                    <span class="valor" id="resumoTurmas">4</span>
                 </div>
-                <div class="card-resumo">
-                    <span class="card-numero">--</span>
-                    <span class="card-label">Professores cadastrados</span>
+                <div class="resumo-card">
+                    <span class="numero">Professores Cadastrados</span>
+                    <span class="valor" id="resumoProfessores">74</span>
                 </div>
-                <div class="card-resumo">
-                    <span class="card-numero">--</span>
-                    <span class="card-label">Salas em uso</span>
+                <div class="resumo-card">
+                    <span class="numero">Salas em uso</span>
+                    <span class="valor" id="resumoSalas">12</span>
                 </div>
-            </section>
+            </div>
 
-            <!-- PAINEL GERENCIAL RETRÁTIL -->
-            <div class="grade-container-branca painel-retratil-container">
-                <!-- Título clicável que controla a abertura -->
-                <div id="btnAlternarPainel" class="titulo-retratil">
-                    <h3>⚙️ Painel Gerencial do Servidor</h3>
-                    <span class="seta-retratil" id="setaPainel">▼</span>
+            <div class="grade-container-branca">
+                <h2>Ações Administrativas</h2>
+                <div class="acoes-grid">
+                    <button type="button" class="acao-card" data-target="gerenciar-horarios">
+                        <span class="icone">📅</span>
+                        <strong>Gerenciar Horários</strong>
+                        <small>Criar e editar grades</small>
+                    </button>
+                    <button type="button" class="acao-card" data-target="cadastrar-professores">
+                        <span class="icone">👨‍🏫</span>
+                        <strong>Cadastrar Professores</strong>
+                        <small>Gerenciar corpo docente</small>
+                    </button>
+                    <button type="button" class="acao-card" data-target="importar-xml">
+                        <span class="icone">📥</span>
+                        <strong>Importar XML</strong>
+                        <small>Upload de planilha do aSc</small>
+                    </button>
+                    <button type="button" class="acao-card" data-target="exportar-relatorios">
+                        <span class="icone">📊</span>
+                        <strong>Exportar Relatórios</strong>
+                        <small>Baixar grades em XML/CSV/PDF</small>
+                    </button>
                 </div>
-                
-                <!-- Conteúdo que vai "abrir" para baixo -->
-                <div id="blocoServidor" class="conteudo-retratil">
-                    <p class="instrucao-painel">Menu de gerenciamento ativo. Você possui permissões para gerenciar professores e importar arquivos XML.</p>
+            </div>
 
-                    <!-- BOTÃO DE CADASTRO MANUAL -->
-                    <div class="secao-gerencial-btn">
-                        <button type="button" id="btnAbrirCadastro" class="btn-cadastro-manual">➕ Cadastrar Professor Manualmente</button>
-                    </div>
-
-                    <div class="divisor-painel"></div>
-
-                    <form id="formImportar" action="#" method="post" enctype="multipart/form-data">
-                        <label for="arquivoXML">Arquivo XML:</label>
-                        <input type="file" id="arquivoXML" name="arquivoXML" accept=".xml,application/xml" required>
-                        <button type="submit">📥 Importar XML</button>
-                        <div id="statusImportacao"></div>
-                    </form>
-
-                    <div class="exportar-selecao">
-                        <label for="exportCurso">Curso:</label>
-                        <select id="exportCurso">
+            <section id="secao-gerenciar-horarios" class="secao-painel grade-container-branca ativa">
+                <h2>Gerenciar Horários das Turmas</h2>
+                <div class="controles-edicao">
+                    <div>
+                        <label for="admCurso">Curso:</label>
+                        <select id="admCurso">
                             <option value="informatica">Informática</option>
-                            <option value="adm">Administração</option>
+                            <option value="adm">Administração (ADM)</option>
                             <option value="jogos">Jogos Digitais</option>
                             <option value="eletro">EletroEletrônica</option>
                         </select>
-                        <label for="exportSemestre">Semestre:</label>
-                        <select id="exportSemestre">
-                            <option value="atual">Semestre Atual</option>
+                    </div>
+                    <div>
+                        <label for="admSemestre">Semestre:</label>
+                        <select id="admSemestre">
+                            <option value="atual">Semestre Atual (2026.2)</option>
                             <option value="proximo">Próximo Semestre</option>
                             <option value="2026.1">Semestre Passado (2026.1)</option>
                         </select>
                     </div>
-
-                    <form id="formExportar" action="#" method="get">
-                        <button type="submit">📤 Exportar XML</button>
-                    </form>
+                    <div>
+                        <label for="admTurno">Turno:</label>
+                        <select id="admTurno">
+                            <option value="manha">Manhã</option>
+                            <option value="tarde">Tarde</option>
+                            <option value="noite">Noite</option>
+                        </select>
+                    </div>
+                    <button type="button" id="btnSalvarGrade" class="btn-acao-primaria">Salvar Alterações na Grade</button>
                 </div>
-            </div>
 
-            <!-- T5.2: Sincronização SUAP -->
-            <div class="grade-container-branca">
-                <h2>Sincronização com o SUAP</h2>
-                <div class="botoes-sync">
-                    <button type="button" class="btn-sync">Importar Professores</button>
-                    <button type="button" class="btn-sync">Atualizar Salas</button>
-                    <button type="button" class="btn-sync">Sincronizar Disciplinas</button>
+                <div class="tabela-container">
+                    <table class="tabela-horarios">
+                        <thead>
+                            <tr>
+                                <th>Horário</th>
+                                <th>Segunda-feira</th>
+                                <th>Terça-feira</th>
+                                <th>Quarta-feira</th>
+                                <th>Quinta-feira</th>
+                                <th>Sexta-feira</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabelaAdmHorarios">
+                        </tbody>
+                    </table>
                 </div>
-                <p class="sync-status">Última sincronização: <em>nunca (Fase 5)</em></p>
-            </div>
+            </section>
 
-            <!-- T5.3: Validador de Conflitos -->
-            <div class="grade-container-branca" style="margin-top: 20px;">
-                <h2>Validação de Conflitos</h2>
-                <div class="alerta-conflito alerta-warning">
-                  ⚠️ Nenhum conflito detectado no momento. (placeholder Fase 5)
-                </div>
-            </div>
-
-        </main>
-    </div>
-
-    <!-- JANELA FLUTUANTE (MODAL) DE CADASTRO -->
-    <div id="modalProf" class="modal-cadastro">
-        <div class="modal-conteudo">
-            <span id="btnFecharCadastro" class="fechar-modal">&times;</span>
-            <h2>➕ Cadastrar Novo Professor</h2>
-            <form id="formCadastroProfessor">
-                <div class="campo-grupo">
-                    <label for="cadNome">Nome do Professor:</label>
-                    <input type="text" id="cadNome" placeholder="Ex: Carlos Silva" required>
-                </div>
-                <div class="campo-grupo">
-                    <label for="cadMatriculaProf">Matrícula (Deve iniciar com 10):</label>
-                    <input type="text" id="cadMatriculaProf" placeholder="Ex: 101010" required>
-                </div>
-                <div class="campo-grupo">
-                    <label for="cadTurma">Curso Responsável:</label>
-                    <select id="cadTurma">
+            <section id="secao-cadastrar-professores" class="secao-painel grade-container-branca">
+                <h2>Cadastro de Corpo Docente</h2>
+                <form id="formCadastroProfessor" class="form-admin">
+                    <input type="text" id="profNome" placeholder="Nome Completo do Professor" required>
+                    <input type="text" id="profMatricula" placeholder="Matrícula SUAP (Ex: 10999)" required>
+                    <select id="profTurma" required>
                         <option value="informatica">Informática</option>
                         <option value="adm">Administração</option>
                         <option value="jogos">Jogos Digitais</option>
                         <option value="eletro">EletroEletrônica</option>
                     </select>
+                    <button type="submit" class="btn-acao-primaria">Adicionar Professor</button>
+                </form>
+
+                <div class="tabela-container">
+                    <table class="tabela-horarios">
+                        <thead>
+                            <tr>
+                                <th>Nome do Docente</th>
+                                <th>Matrícula</th>
+                                <th>Área / Turma</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabelaProfessores">
+                        </tbody>
+                    </table>
                 </div>
-                <button type="submit" class="btn-salvar-prof">Salvar Professor</button>
-            </form>
-            <div id="msgCadastro"></div>
-        </div>
+            </section>
+
+            <section id="secao-importar-xml" class="secao-painel grade-container-branca">
+                <h2>Importar Horário do aSc Timetables (.XML)</h2>
+                <p>Selecione o arquivo XML gerado pelo software de horários para atualizar a grade.</p>
+                
+                <form id="formImportarXml" class="form-admin">
+                    <input type="file" id="arquivoXml" accept=".xml" required>
+                    <button type="submit" class="btn-acao-primaria">Processar e Importar XML</button>
+                </form>
+
+                <div id="statusImportacao" class="box-status" style="display: none;">
+                    <h4>Resultado da Importação:</h4>
+                    <div id="logImportacao"></div>
+                </div>
+            </section>
+
+            <section id="secao-exportar-relatorios" class="secao-painel grade-container-branca">
+                <h2>Exportar Grades e Relatórios</h2>
+                <p>Gere arquivos consolidados para publicação, backup no aSc Timetables ou impressão.</p>
+                
+                <div class="botoes-exportacao">
+                    <button type="button" id="btnExportarXml" class="btn-acao-primaria">📤 Exportar Grade Atual (.XML)</button>
+                    <button type="button" id="btnExportarCsv" class="btn-acao-primaria">📥 Baixar Todos os Horários (CSV)</button>
+                    <button type="button" id="btnImprimirAdm" class="btn-acao-secundaria">🖨️ Imprimir / Gerar PDF</button>
+                </div>
+            </section>
+
+        </main>
     </div>
 
     <script src="js/comum.js"></script>
     <script src="js/adm.js"></script>
-
-    <!-- Script para ativar o comportamento de clique deste menu lateral -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const itensMenu = document.querySelectorAll('.menu-item');
-            itensMenu.forEach(item => {
-                item.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetPainel = this.getAttribute('data-target');
-                    const perfilUsuario = sessionStorage.getItem('perfil');
-
-                    if (targetPainel === 'professor') {
-                        if (perfilUsuario === 'Professor' || perfilUsuario === 'Servidor') {
-                            window.location.href = 'professor.html';
-                        } else {
-                            alert('Acesso negado: Este painel é restrito para Professores.');
-                        }
-                    } else if (targetPainel === 'servidor') {
-                        if (perfilUsuario === 'Servidor') {
-                            window.location.href = 'adm.html';
-                        } else {
-                            alert('Acesso negado: Este painel é de uso exclusivo da equipe de Servidores.');
-                        }
-                    } else if (targetPainel === 'aluno') {
-                        window.location.href = 'index.html';
-                    }
-                });
-            });
-        });
-    </script>
 </body>
 </html>

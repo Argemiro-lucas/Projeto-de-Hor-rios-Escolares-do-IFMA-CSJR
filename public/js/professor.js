@@ -1,54 +1,60 @@
 // professor.js
 
-// Verifica o acesso exigindo o perfil 'Professor' conforme seu comum.js
-verificarAcesso('Professor');
+const sessaoAtual = verificarAcesso('Professor');
 configurarBotaoSair();
 
-// Configura a impressão do horário
-document.getElementById('btnImprimirHorario').addEventListener('click', function() {
+document.getElementById('btnImprimirHorario').addEventListener('click', function () {
     window.print();
 });
 
-// Inicialização da página e filtros
 document.addEventListener("DOMContentLoaded", () => {
-    const nomeProfessorLogado = sessionStorage.getItem("nomeProfessorLogado");
-    const perfil = sessionStorage.getItem("perfil");
+    const sessao = obterSessao();
+    const matriculaLogada = sessao ? sessao.matricula : "";
+    let nomeProfessorLogado = sessao ? sessao.nome : "";
+    const perfil = sessao ? sessao.perfil : "";
     const selectDocente = document.getElementById("filtroDocente");
-    
-    // Alimenta automaticamente o mapa físico de salas (Tarefa T4.2)
+
     carregarMapaSalas();
-    
+
     if (!selectDocente) return;
 
-    // 1. Popula o Select de Docentes dinamicamente baseado nos professores que o Admin cadastrou
     const professoresCadastrados = JSON.parse(localStorage.getItem("professores") || "[]");
     selectDocente.innerHTML = '<option value="">-- Escolha um professor --</option>';
-    
+
     professoresCadastrados.forEach(prof => {
         const option = document.createElement("option");
         option.value = prof.nome;
-        option.textContent = prof.nome;
+        option.textContent = `${prof.nome} (Mat. ${prof.matricula})`;
         selectDocente.appendChild(option);
     });
 
-    // 2. Se quem entrou for um Professor cadastrado, seleciona ele e bloqueia o campo para ele ver só os seus horários
-    if (perfil === "Professor" && nomeProfessorLogado) {
-        selectDocente.value = nomeProfessorLogado;
-        selectDocente.disabled = true; 
-        carregarHorariosDoProfessor(nomeProfessorLogado);
+    // Resolve o nome real pela matrícula caso o cache antigo tenha salvo "Usuário XXXXX"
+    if (matriculaLogada) {
+        const profPelaMatricula = professoresCadastrados.find(p => p.matricula === matriculaLogada);
+        if (profPelaMatricula) {
+            nomeProfessorLogado = profPelaMatricula.nome;
+            localStorage.setItem('ifma_sessao_nome', nomeProfessorLogado);
+        }
     }
 
-    // Ouvinte para buscas manuais (caso o campo seja liberado ou usado por outro perfil)
-    selectDocente.addEventListener("change", function() {
+    if (perfil === "Professor" && nomeProfessorLogado) {
+        selectDocente.value = nomeProfessorLogado;
+        selectDocente.disabled = true;
+        carregarHorariosDoProfessor(nomeProfessorLogado);
+    } else if (professoresCadastrados.length > 0) {
+        selectDocente.value = "Luiz Carlos Costa Fonseca";
+        carregarHorariosDoProfessor(selectDocente.value);
+    }
+
+    selectDocente.addEventListener("change", function () {
         carregarHorariosDoProfessor(this.value);
     });
 });
 
-// Função que varre o banco de dados de XMLs do Admin procurando as aulas desse professor
 function carregarHorariosDoProfessor(nomeProfessor) {
     const corpoTabela = document.getElementById("corpoTabelaProfessor");
     const tituloGrade = document.getElementById("tituloGradeProfessor");
-    
+
     if (!corpoTabela) return;
 
     if (!nomeProfessor) {
@@ -59,52 +65,61 @@ function carregarHorariosDoProfessor(nomeProfessor) {
 
     if (tituloGrade) tituloGrade.textContent = `Grade Consolidada do Docente: ${nomeProfessor}`;
 
-    // Pega o banco de horários populado pelos XMLs do painel do Admin
     const bancoHorarios = JSON.parse(localStorage.getItem('bancoHorarios') || '{}');
-    
-    // Cria uma estrutura padrão em branco com 24 horários vazios (conforme os turnos do IFMA)
-    const horariosPadrao = [];
+    const mapaPorHora = {};
 
-    // Varre todos os cursos e semestres salvos para achar as aulas que contêm o nome do professor
-    for (let curso in bancoHorarios) {
-        for (let semestre in bancoHorarios[curso]) {
-            const linhasGrade = bancoHorarios[curso][semestre];
-            
-            linhasGrade.forEach((linhaXML, index) => {
-                // Se o esqueleto da tabela ainda não tiver essa linha de hora criada, inicializa ela vazia
-                if (!horariosPadrao[index]) {
-    horariosPadrao[index] = { hora: linhaXML.hora, seg: "-", ter: "-", qua: "-", qui: "-", sex: "-" };
-}
+    function processarLinhas(linhas, curso) {
+        linhas.forEach(linha => {
+            if (!mapaPorHora[linha.hora]) {
+                mapaPorHora[linha.hora] = { hora: linha.hora, seg: "-", ter: "-", qua: "-", qui: "-", sex: "-" };
+            }
 
-                // Função auxiliar que limpa as tags do XML e verifica se este professor ministra a aula
-                function filtrarDia(celulaConteudo, cursoNome) {
-                    if (celulaConteudo.toLowerCase().includes(nomeProfessor.toLowerCase())) {
-                        const divTemporaria = document.createElement("div");
-                        divTemporaria.innerHTML = celulaConteudo;
-                        const materiaNome = divTemporaria.childNodes[0].textContent.trim();
-                        return `<strong>${materiaNome}</strong><br><small style="color:#28a745">${cursoNome.toUpperCase()}</small>`;
-                    }
-                    return null;
+            function filtrarDia(celulaConteudo) {
+                if (celulaConteudo && celulaConteudo.toLowerCase().includes(nomeProfessor.toLowerCase())) {
+                    const divTemporaria = document.createElement("div");
+                    divTemporaria.innerHTML = celulaConteudo;
+                    const materiaNome = divTemporaria.childNodes[0].textContent.trim();
+                    const detalheProf = divTemporaria.querySelector('.professor')?.textContent || '';
+                    const salaMatch = detalheProf.match(/\(([^)]+)\)/);
+                    const salaTexto = salaMatch ? ` • ${salaMatch[1]}` : '';
+                    return `<strong>${materiaNome}</strong><br><small style="color:#28a745">${curso.toUpperCase()}${salaTexto}</small>`;
                 }
+                return null;
+            }
 
-                const segAula = filtrarDia(linhaXML.seg, curso);
-                const terAula = filtrarDia(linhaXML.ter, curso);
-                const quaAula = filtrarDia(linhaXML.qua, curso);
-                const quiAula = filtrarDia(linhaXML.qui, curso);
-                const sexAula = filtrarDia(linhaXML.sex, curso);
+            const segAula = filtrarDia(linha.seg);
+            const terAula = filtrarDia(linha.ter);
+            const quaAula = filtrarDia(linha.qua);
+            const quiAula = filtrarDia(linha.qui);
+            const sexAula = filtrarDia(linha.sex);
 
-                if (segAula) horariosPadrao[index].seg = segAula;
-                if (terAula) horariosPadrao[index].ter = terAula;
-                if (quaAula) horariosPadrao[index].qua = quaAula;
-                if (quiAula) horariosPadrao[index].qui = quiAula;
-                if (sexAula) horariosPadrao[index].sex = sexAula;
+            if (segAula) mapaPorHora[linha.hora].seg = segAula;
+            if (terAula) mapaPorHora[linha.hora].ter = terAula;
+            if (quaAula) mapaPorHora[linha.hora].qua = quaAula;
+            if (quiAula) mapaPorHora[linha.hora].qui = quiAula;
+            if (sexAula) mapaPorHora[linha.hora].sex = sexAula;
+        });
+    }
+
+    for (let curso in bancoHorarios) {
+        const blocoSemestre = bancoHorarios[curso]["atual"] || Object.values(bancoHorarios[curso])[0];
+        if (!blocoSemestre) continue;
+
+        if (Array.isArray(blocoSemestre)) {
+            processarLinhas(blocoSemestre, curso);
+        } else {
+            ['manha', 'tarde', 'noite'].forEach(turno => {
+                if (Array.isArray(blocoSemestre[turno])) {
+                    processarLinhas(blocoSemestre[turno], curso);
+                }
             });
         }
     }
 
-    // Renderiza as linhas finais filtradas na tabela HTML do professor
+    const linhasOrdenadas = Object.values(mapaPorHora).sort((a, b) => a.hora.localeCompare(b.hora));
+
     corpoTabela.innerHTML = "";
-    horariosPadrao.forEach(linha => {
+    linhasOrdenadas.forEach(linha => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
             <td><strong>${linha.hora}</strong></td>
@@ -119,26 +134,33 @@ function carregarHorariosDoProfessor(nomeProfessor) {
 }
 
 // =========================================================================
-// T4.2: FUNÇÃO PARA ALIMENTAR O MAPA DE ALOCAÇÃO DE SALAS DINAMICAMENTE
+// MAPA FÍSICO REAL DE SALAS - IFMA CAMPUS SÃO JOSÉ DE RIBAMAR (2026.2)
 // =========================================================================
 function carregarMapaSalas() {
     const corpoMapa = document.getElementById("corpoMapaSalas");
     if (!corpoMapa) return;
 
-    // Simula a relação de salas físicas cadastradas e integradas a partir do SUAP
     const salasCampus = [
-        { sala: "Sala 01 - Bloco A", curso: "Informática", prof: "Prof. Carlos Silva", status: "Em Uso" },
-        { sala: "Sala 02 - Bloco A", curso: "Administração", prof: "Prof. Ricardo Santos", status: "Em Uso" },
-        { sala: "Lab. Informática I", curso: "Jogos Digitais", prof: "Prof. Lucas Lima", status: "Em Uso" },
-        { sala: "Lab. Eletrônica", curso: "EletroEletrônica", prof: "Prof. Fernando Costa", status: "Em Uso" },
-        { sala: "Auditório ", curso: "- Nenhum -", prof: "- Livre -", status: "Disponível" }
+        { sala: "Laboratório 1", curso: "TIA (1º/2º/3º) • TJD (2º/3º) • TEA (3º) • EJA Redes", prof: "Artur, De Paula, Tâmara, Karoline Leão, Eduardo, Gerson, Plácido", status: "Em Uso" },
+        { sala: "Laboratório 2", curso: "TEA (1º/2º/3º) • TIA (3º) • TAI (1º) • EJA Redes", prof: "Marcos, Letícia, Gerson, Tâmara, Eduardo, Sidney, Karoline Leão", status: "Em Uso" },
+        { sala: "Fábrica de Inovação", curso: "Ambiente de Projetos e Inovação", prof: "Disponível para agendamento", status: "Livre" },
+        { sala: "Sala 01", curso: "TJD 2º Ano [M] • TAI 1º Ano [V] • Esp. Ed. Especial [N]", prof: "Flávio, Glauco, Luana, Jane Lindoso, Carvalho Jr, Analya", status: "Em Uso" },
+        { sala: "Sala 02", curso: "TJD 3º Ano [M] • TAI 3º Ano [V] • Grad. PRG 2º Per. [N]", prof: "Karina, Ronald, Flávya, Isabel Marques, Sidney, Virginia", status: "Em Uso" },
+        { sala: "Sala 03", curso: "TEA 3º Ano [M] • TIA 2º Ano [V] • Grad. PRG 4º Per. [N]", prof: "Marcos, Luana Alves, Glauco, Anderson, Maranhão, Luzimar", status: "Em Uso" },
+        { sala: "Sala 04", curso: "TIA 1º Ano [M] • TIA 3º Ano [V] • Grad. PRG 6º Per. [N]", prof: "Debora Macedo, Ronald, Vilson, Neuma Cunha, Karina, Cleo", status: "Em Uso" },
+        { sala: "Sala 05", curso: "TAI 2º Ano [M] • EJA Redes 2º Módulo [V]", prof: "Dulce Borges, Samuel, Glauco, Virginia, Ivana Duailibe", status: "Em Uso" },
+        { sala: "Sala 06", curso: "TEA 1º Ano [M] • EJA Redes 4º Módulo [V]", prof: "Ronald, Dulce Borges, Dayana, Marcelle, Vilson", status: "Em Uso" },
+        { sala: "Sala 07", curso: "TIA 2º Ano / TAI 2º Ano • EJA Redes 6º Módulo [V]", prof: "Ronaldo, Ronaldo Junior, Adriana, Chagas, Garcês", status: "Em Uso" },
+        { sala: "Sala 08", curso: "TEA 2º Ano [V]", prof: "Deidla Moraes, Marcos, Glauco, Torreão, Letícia, Luzyanne", status: "Em Uso" },
+        { sala: "Sala 09", curso: "Contra-turnos: TEA 1º/2º/3º • TJD 2º/3º • TAI 1º/3º • TIA 1º", prof: "Fábia Holanda, Wellyza, Bruna, Natália, Adriana, Torreão, Marcos", status: "Em Uso" }
     ];
 
     let mapaHTML = "";
     salasCampus.forEach(item => {
-        // Estiliza o status dependendo se a sala está ocupada ou não
-        const classeStatus = item.status === "Em Uso" ? "color: #2e7d32; font-weight: bold;" : "color: #666; font-style: italic;";
-        
+        const classeStatus = item.status === "Em Uso"
+            ? "color: #2e7d32; font-weight: bold;"
+            : "color: #1565c0; font-weight: bold;";
+
         mapaHTML += `
             <tr>
                 <td><strong>${item.sala}</strong></td>

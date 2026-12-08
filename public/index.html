@@ -3,53 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Acadêmico - IFMA</title>
+    <title>Portal de Horários - IFMA</title>
     <link rel="stylesheet" href="css/variaveis.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/index.css">
     <link rel="icon" type="image/png" href="favicon-32x32.png">
 </head>
 <body>
-    
-    <!-- 1. CONTAINER DE LOGIN  caio guloso-->
-    <div class="container" id="loginContainer">
-        <div class="left-side">
-            <div class="logo">
-                <h1>IFMA</h1>
-                <h2>Portal de Horários</h2>
-            </div>
-            <div class="descricao">
-                <p>Acesse o sistema utilizando suas credenciais institucionais do SUAP para consultar suas salas, disciplinas, horários acadêmicos e turmas atualizadas.</p>
-            </div>
-            <div class="imagem">
-                <img src="imagem.png" alt="Ilustração Campus">
-            </div>
+
+    <div class="login-wrapper" id="loginContainer">
+        <!-- Coluna da Esquerda: Identidade Institucional e Ilustração -->
+        <div class="login-info">
+            <h1>IFMA</h1>
+            <p class="subtitulo">Portal de Horários</p>
+            <p class="descricao">
+                Acesse o sistema utilizando suas credenciais institucionais do SUAP para consultar suas salas, disciplinas, horários acadêmicos e turmas atualizadas.
+            </p>
+            <img src="imagem.png" alt="Ilustração Portal de Horários IFMA" class="ilustracao-login">
         </div>
 
-        <div class="right-side">
-            <div class="login-box">
-                <h1>Entrar</h1>
-                <div class="subtitulo">Conecte-se com sua conta SUAP</div>
-                
-                <div id="msgErro" class="error-msg"></div>
-
-                <form id="loginForm">
+        <!-- Coluna da Direita: Formulário de Acesso -->
+        <div class="login-box">
+            <h2>Entrar</h2>
+            <p class="login-subtitulo">Conecte-se com sua conta SUAP</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
                     <label for="matricula">Matrícula</label>
-                    <input type="text" id="matricula" placeholder="Digite sua matrícula" required>
-                    
+                    <input type="text" id="matricula" name="matricula" placeholder="Digite sua matrícula" required>
+                </div>
+                
+                <div class="input-group">
                     <label for="senha">Senha</label>
-                    <input type="password" id="senha" placeholder="Digite sua senha" required>
-                    
-                    <button type="submit">Acessar Sistema</button>
-                </form>
-                <a href="#" class="link">Esqueceu sua senha?</a>
-            </div>
+                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                </div>
+
+                <button type="submit" class="btn-entrar">Acessar Sistema</button>
+                
+                <a href="#" id="linkEsqueceuSenha" class="link-esqueci">Esqueceu sua senha?</a>
+                
+                <p id="msgErro" class="msg-erro"></p>
+            </form>
         </div>
     </div>
 
-    <!-- 2. CONTAINER DO DASHBOARD (COM MENU LATERAL INTEGRADO) -->
-    <div id="dashboardContainer">
+    <div id="dashboardContainer" style="display:none;">
         
-        <!-- MENU LATERAL (SIDEBAR) -->
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h3>Portal SUAP</h3>
@@ -74,42 +73,45 @@
             </div>
         </aside>
 
-        <!-- ÁREA DE CONTEÚDO PRINCIPAL (À DIREITA DO MENU) -->
         <main class="content-area">
-            
-            <!-- SEÇÃO DE FILTROS MANTIDA INTACTA -->
-            <div class="filtro-secao">
-                <label for="filtroCurso">Selecione o Curso para visualizar a Grade:</label>
-                <select id="filtroCurso">
-                    <option value="informatica">Informática</option>
-                    <option value="adm">Administração</option>
-                    <option value="jogos">Jogos Digitais</option>
-                    <option value="eletro">EletroEletrônica</option>
-                </select>
+            <section class="filtro-secao" aria-label="Filtrar grade de horários">
+                <div class="filtro-grupo">
+                    <label for="filtroCurso">Selecione o Curso:</label>
+                    <select id="filtroCurso">
+                        <option value="informatica">Informática</option>
+                        <option value="adm">Administração (ADM)</option>
+                        <option value="jogos">Jogos Digitais</option>
+                        <option value="eletro">EletroEletrônica</option>
+                    </select>
+                </div>
 
-                <label for="filtroSemestre" style="margin-left: 20px;">Período Letivo:</label>
-                <select id="filtroSemestre">
-                    <option value="atual">Semestre Atual</option>
-                    <option value="proximo" selected>Próximo Semestre</option>
-                    <option value="2026.1">Semestre Passado (2026.1)</option>
-                </select>
+                <div class="filtro-grupo">
+                    <label for="filtroSemestre">Selecione o Período / Semestre:</label>
+                    <select id="filtroSemestre">
+                        <option value="atual">Semestre Atual (2026.2)</option>
+                        <option value="proximo">Próximo Semestre</option>
+                        <option value="2026.1">Semestre Passado (2026.1)</option>
+                    </select>
+                </div>
 
-                <label for="filtroTurno" style="margin-left: 20px;">Turno:</label>
-                <select id="filtroTurno">
-                    <option value="manha">Matutino</option>
-                    <option value="tarde">Vespertino</option>
-                    <option value="noite">Noturno</option>
-                </select>
-            </div>
+                <div class="filtro-grupo">
+                    <label for="filtroTurno">Turno:</label>
+                    <select id="filtroTurno">
+                        <option value="manha">Manhã</option>
+                        <option value="tarde">Tarde</option>
+                        <option value="noite">Noite</option>
+                    </select>
+                </div>
+            </section>
 
-            <!-- MOLDURA CAIXA BRANCA DA TABELA MANTIDA INTACTA -->
             <div class="grade-container-branca">
                 <h2 id="tituloGrade">Horários e Disciplinas</h2>
+                
                 <div class="tabela-container">
                     <table class="tabela-horarios">
                         <thead>
                             <tr>
-                                <th>Horário (Turno)</th>
+                                <th>Horário</th>
                                 <th>Segunda-feira</th>
                                 <th>Terça-feira</th>
                                 <th>Quarta-feira</th>
@@ -118,49 +120,15 @@
                             </tr>
                         </thead>
                         <tbody id="corpoTabelaHorarios">
-                            <!-- Linhas geradas via JavaScript -->
+                            <tr><td colspan="6" style="color: #999; padding: 20px;">Carregando horários...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-
         </main>
     </div>
 
-    <!-- Scripts do Sistema -->
     <script src="js/comum.js"></script>
     <script src="js/index.js"></script>
-
-    <!-- O NOVO SCRIPT ENTRA EXATAMENTE AQUI -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const itensMenu = document.querySelectorAll('.menu-item');
-            itensMenu.forEach(item => {
-                item.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetPainel = this.getAttribute('data-target');
-                    const perfilUsuario = sessionStorage.getItem('perfil');
-
-                    if (targetPainel === 'aluno') {
-                        // Se já estiver no index.html, não faz nada além de reativar visualmente o menu
-                        document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
-                        this.classList.add('active');
-                    } else if (targetPainel === 'professor') {
-                        if (perfilUsuario === 'Professor' || perfilUsuario === 'Servidor') {
-                            window.location.href = 'professor.html';
-                        } else {
-                            alert('Acesso negado: Este painel é restrito para Professores.');
-                        }
-                    } else if (targetPainel === 'servidor') {
-                        if (perfilUsuario === 'Servidor') {
-                            window.location.href = 'adm.html';
-                        } else {
-                            alert('Acesso negado: Este painel é de uso exclusivo da equipe de Servidores.');
-                        }
-                    }
-                });
-            });
-        });
-    </script>
 </body>
 </html>

@@ -544,3 +544,134 @@ body.dashboard-ativo .dash-header {
         padding: var(--espaco-md);
     }
 }
+/* public/css/login.css */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #0d3b12 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.dashboard-ativo {
+    display: block;
+    background: #f4f6f9;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-box {
+    background: #ffffff;
+    padding: 32px 28px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    text-align: center;
+}
+
+.logo-ifma {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 14px auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.login-box h2 {
+    margin: 0 0 22px 0;
+    color: #1b5e20;
+    font-size: 22px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #555;
+}
+
+.btn-entrar {
+    width: 100%;
+    padding: 12px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-entrar:hover {
+    background-color: #1b5e20;
+}
+
+.msg-erro {
+    display: none;
+    margin-top: 12px;
+    padding: 8px;
+    background: #ffebee;
+    color: #c62828;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* Ajuste dos botões de acesso rápido no fundo branco */
+#atalhosLoginRapido {
+    border-top: 1px solid #e0e0e0 !important;
+}
+
+#atalhosLoginRapido div:first-child {
+    color: #666 !important;
+}
+
+.btn-quick-login {
+    background: #f1f8e9 !important;
+    color: #1b5e20 !important;
+    border: 1px solid #a5d6a7 !important;
+    font-weight: 600;
+}
+
+.btn-quick-login:hover {
+    background: #dcedc8 !important;
+}
