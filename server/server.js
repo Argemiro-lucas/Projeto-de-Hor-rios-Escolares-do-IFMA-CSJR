@@ -16,7 +16,11 @@ app.post('/api/login', async (req, res) => {
 
     try {
         const [rows] = await db.query(
-            'SELECT matricula, nome, perfil FROM usuarios WHERE matricula = ? AND senha = ? LIMIT 1',
+            `SELECT u.matricula, u.nome, u.perfil, t.ano AS turma_ano, t.turno AS turma_turno, c.sigla AS curso_sigla
+             FROM usuarios u
+             LEFT JOIN turmas t ON u.turma_id = t.id
+             LEFT JOIN cursos c ON t.curso_id = c.id
+             WHERE u.matricula = ? AND u.senha = ? LIMIT 1`,
             [nome.trim(), senha]
         );
 
@@ -29,7 +33,10 @@ app.post('/api/login', async (req, res) => {
             sucesso: true,
             matricula: usuario.matricula,
             nome: usuario.nome,
-            perfil: usuario.perfil
+            perfil: usuario.perfil,
+            curso: usuario.curso_sigla || null,
+            ano: usuario.turma_ano || null,
+            turno: usuario.turma_turno || null
         });
     } catch (err) {
         console.error('Erro ao consultar MySQL:', err);
@@ -37,14 +44,20 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// Rota extra para listar professores direto do MySQL (opcional)
+// Rota extra para listar professores direto do MySQL
 app.get('/api/professores', async (req, res) => {
     try {
         const [rows] = await db.query(
-            "SELECT matricula, nome, turma_principal AS turma FROM usuarios WHERE perfil = 'Professor' ORDER BY nome ASC"
+            `SELECT u.matricula, u.nome, c.sigla AS turma, t.ano
+             FROM usuarios u
+             LEFT JOIN turmas t ON u.turma_id = t.id
+             LEFT JOIN cursos c ON t.curso_id = c.id
+             WHERE u.perfil = 'Professor'
+             ORDER BY u.nome ASC`
         );
         res.json(rows);
     } catch (err) {
+        console.error('Erro ao buscar professores:', err);
         res.status(500).json({ erro: 'Erro ao buscar professores.' });
     }
 });

@@ -1,6 +1,23 @@
 // =========================================================================
 // 1. AUTENTICAÇÃO E INICIALIZAÇÃO DO PAINEL DO SERVIDOR
 // =========================================================================
+const turnoPadraoAdm = {
+    informatica: { "1": "manha", "2": "tarde", "3": "tarde" },
+    adm:         { "1": "tarde", "2": "manha", "3": "tarde" },
+    jogos:       { "1": "manha", "2": "manha", "3": "manha" },
+    eletro:      { "1": "manha", "2": "tarde", "3": "manha" }
+};
+
+function aplicarTurnoAutomaticoAdm() {
+    const curso = document.getElementById("admCurso")?.value;
+    const ano = document.getElementById("admAno")?.value;
+    const selectTurno = document.getElementById("admTurno");
+
+    if (curso && ano && selectTurno && turnoPadraoAdm[curso]?.[ano]) {
+        selectTurno.value = turnoPadraoAdm[curso][ano];
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const sessao = typeof obterSessao === "function" ? obterSessao() : null;
 
@@ -21,11 +38,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     configurarNavegacaoCards();
     atualizarResumoNumeros();
+    aplicarTurnoAutomaticoAdm();
     carregarGradeParaEdicao();
     renderizarTabelaProfessores();
 
-    // Listeners de filtro e salvamento de grade
-    document.getElementById("admCurso")?.addEventListener("change", carregarGradeParaEdicao);
+    // Listeners de filtro e salvamento de grade (com vínculo automático de Turno)
+    document.getElementById("admCurso")?.addEventListener("change", () => {
+        aplicarTurnoAutomaticoAdm();
+        carregarGradeParaEdicao();
+    });
+    document.getElementById("admAno")?.addEventListener("change", () => {
+        aplicarTurnoAutomaticoAdm();
+        carregarGradeParaEdicao();
+    });
     document.getElementById("admSemestre")?.addEventListener("change", carregarGradeParaEdicao);
     document.getElementById("admTurno")?.addEventListener("change", carregarGradeParaEdicao);
     document.getElementById("btnSalvarGrade")?.addEventListener("click", salvarGradeEditada);
@@ -70,7 +95,7 @@ function atualizarResumoNumeros() {
 }
 
 // =========================================================================
-// 3. EDIÇÃO E SALVAMENTO DA GRADE HORÁRIA
+// 3. EDIÇÃO E SALVAMENTO DA GRADE HORÁRIA (POR CURSO, ANO, SEMESTRE E TURNO)
 // =========================================================================
 function escaparAtributo(valor) {
     return String(valor || "")
@@ -80,17 +105,39 @@ function escaparAtributo(valor) {
         .replace(/>/g, "&gt;");
 }
 
+function obterFiltrosGrade() {
+    return {
+        curso: document.getElementById("admCurso")?.value || "informatica",
+        ano: document.getElementById("admAno")?.value || "1",
+        semestre: document.getElementById("admSemestre")?.value || "atual",
+        turno: document.getElementById("admTurno")?.value || "manha"
+    };
+}
+
+function obterLinhasGrade(bancoHorarios, curso, ano, semestre, turno) {
+    // Estrutura nova: bancoHorarios[curso][ano][semestre][turno]
+    const dadosPorAno = bancoHorarios[curso]?.[ano]?.[semestre];
+    if (dadosPorAno) {
+        return Array.isArray(dadosPorAno) ? dadosPorAno : (dadosPorAno[turno] || []);
+    }
+
+    // Fallback de compatibilidade: caso ainda existam dados antigos no 1º ano sem subdivisão por ano
+    if (ano === "1" && bancoHorarios[curso]?.[semestre]) {
+        const dadosLegado = bancoHorarios[curso][semestre];
+        return Array.isArray(dadosLegado) ? dadosLegado : (dadosLegado[turno] || []);
+    }
+
+    return [];
+}
+
 function carregarGradeParaEdicao() {
     const tbody = document.getElementById("corpoTabelaAdmHorarios");
     if (!tbody) return;
 
     const bancoHorarios = JSON.parse(localStorage.getItem("bancoHorarios") || "{}");
-    const curso = document.getElementById("admCurso")?.value || "informatica";
-    const semestre = document.getElementById("admSemestre")?.value || "atual";
-    const turno = document.getElementById("admTurno")?.value || "manha";
+    const { curso, ano, semestre, turno } = obterFiltrosGrade();
 
-    const dadosSemestre = bancoHorarios[curso]?.[semestre];
-    const linhas = Array.isArray(dadosSemestre) ? dadosSemestre : (dadosSemestre?.[turno] || []);
+    const linhas = obterLinhasGrade(bancoHorarios, curso, ano, semestre, turno);
 
     tbody.innerHTML = "";
 
@@ -98,7 +145,7 @@ function carregarGradeParaEdicao() {
         tbody.innerHTML = `
             <tr>
                 <td colspan="6" style="text-align:center; padding:20px; color:#666;">
-                    Nenhuma grade cadastrada para este curso/turno neste período.
+                    Nenhuma grade cadastrada para o ${ano}º Ano deste curso/turno neste período.
                 </td>
             </tr>`;
         return;
@@ -125,9 +172,7 @@ function salvarGradeEditada() {
         return;
     }
 
-    const curso = document.getElementById("admCurso").value;
-    const semestre = document.getElementById("admSemestre").value;
-    const turno = document.getElementById("admTurno").value;
+    const { curso, ano, semestre, turno } = obterFiltrosGrade();
 
     const novasLinhas = [];
     inputs.forEach(input => {
@@ -139,14 +184,15 @@ function salvarGradeEditada() {
 
     const bancoHorarios = JSON.parse(localStorage.getItem("bancoHorarios") || "{}");
     if (!bancoHorarios[curso]) bancoHorarios[curso] = {};
-    if (!bancoHorarios[curso][semestre] || Array.isArray(bancoHorarios[curso][semestre])) {
-        bancoHorarios[curso][semestre] = { manha: [], tarde: [], noite: [] };
+    if (!bancoHorarios[curso][ano]) bancoHorarios[curso][ano] = {};
+    if (!bancoHorarios[curso][ano][semestre] || Array.isArray(bancoHorarios[curso][ano][semestre])) {
+        bancoHorarios[curso][ano][semestre] = { manha: [], tarde: [], noite: [] };
     }
 
-    bancoHorarios[curso][semestre][turno] = novasLinhas;
+    bancoHorarios[curso][ano][semestre][turno] = novasLinhas;
     localStorage.setItem("bancoHorarios", JSON.stringify(bancoHorarios));
 
-    alert("Alterações salvas com sucesso na grade!");
+    alert(`Alterações salvas com sucesso na grade do ${ano}º Ano!`);
 }
 
 // =========================================================================
@@ -260,15 +306,12 @@ function extrairDadosCelulaXML(htmlCelula) {
 
 function exportarGradeAtualXML() {
     const bancoHorarios = JSON.parse(localStorage.getItem("bancoHorarios") || "{}");
-    const curso = document.getElementById("admCurso")?.value || "informatica";
-    const semestre = document.getElementById("admSemestre")?.value || "atual";
-    const turno = document.getElementById("admTurno")?.value || "manha";
+    const { curso, ano, semestre, turno } = obterFiltrosGrade();
 
-    const dadosSemestre = bancoHorarios[curso]?.[semestre];
-    const linhas = Array.isArray(dadosSemestre) ? dadosSemestre : (dadosSemestre?.[turno] || []);
+    const linhas = obterLinhasGrade(bancoHorarios, curso, ano, semestre, turno);
 
     if (!linhas || linhas.length === 0) {
-        alert("Não há horários cadastrados para o curso e turno selecionados.");
+        alert(`Não há horários cadastrados para o ${ano}º Ano do curso e turno selecionados.`);
         return;
     }
 
@@ -281,7 +324,7 @@ function exportarGradeAtualXML() {
     ];
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-    xml += `<timetable campus="IFMA - São José de Ribamar" curso="${escaparXML(curso)}" semestre="${escaparXML(semestre)}" turno="${escaparXML(turno)}" gerado_em="${new Date().toISOString()}">\n`;
+    xml += `<timetable campus="IFMA - São José de Ribamar" curso="${escaparXML(curso)}" ano="${escaparXML(ano)}" semestre="${escaparXML(semestre)}" turno="${escaparXML(turno)}" gerado_em="${new Date().toISOString()}">\n`;
     xml += `  <periods>\n`;
 
     linhas.forEach((linha, index) => {
@@ -313,7 +356,7 @@ function exportarGradeAtualXML() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `horario_ifma_${curso}_${turno}_2026_2.xml`;
+    link.download = `horario_ifma_${curso}_${ano}ano_${turno}_2026_2.xml`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -369,24 +412,23 @@ function processarImportacaoXml(event) {
                 }
             });
 
-            const curso = document.getElementById("admCurso").value;
-            const semestre = document.getElementById("admSemestre").value;
-            const turno = document.getElementById("admTurno").value;
+            const { curso, ano, semestre, turno } = obterFiltrosGrade();
 
             const bancoHorarios = JSON.parse(localStorage.getItem("bancoHorarios") || "{}");
             if (!bancoHorarios[curso]) bancoHorarios[curso] = {};
-            if (!bancoHorarios[curso][semestre] || Array.isArray(bancoHorarios[curso][semestre])) {
-                bancoHorarios[curso][semestre] = { manha: [], tarde: [], noite: [] };
+            if (!bancoHorarios[curso][ano]) bancoHorarios[curso][ano] = {};
+            if (!bancoHorarios[curso][ano][semestre] || Array.isArray(bancoHorarios[curso][ano][semestre])) {
+                bancoHorarios[curso][ano][semestre] = { manha: [], tarde: [], noite: [] };
             }
 
-            bancoHorarios[curso][semestre][turno] = novaGrade;
+            bancoHorarios[curso][ano][semestre][turno] = novaGrade;
             localStorage.setItem("bancoHorarios", JSON.stringify(bancoHorarios));
 
             carregarGradeParaEdicao();
 
             if (statusBox && logDiv) {
                 statusBox.style.display = "block";
-                logDiv.innerHTML = `<p style="color:#2e7d32;">✅ Importação concluída: <strong>${cards.length}</strong> aulas aplicadas em <strong>${curso.toUpperCase()} (${turno})</strong>.</p>`;
+                logDiv.innerHTML = `<p style="color:#2e7d32;">✅ Importação concluída: <strong>${cards.length}</strong> aulas aplicadas em <strong>${curso.toUpperCase()} - ${ano}º Ano (${turno})</strong>.</p>`;
             }
             inputArquivo.value = "";
         } catch (erro) {
@@ -401,17 +443,32 @@ function processarImportacaoXml(event) {
 
 function exportarTodosHorariosCSV() {
     const bancoHorarios = JSON.parse(localStorage.getItem("bancoHorarios") || "{}");
-    const linhasCSV = ["Curso;Semestre;Turno;Horario;Segunda;Terca;Quarta;Quinta;Sexta"];
+    const linhasCSV = ["Curso;Ano;Semestre;Turno;Horario;Segunda;Terca;Quarta;Quinta;Sexta"];
+    const limpar = txt => String(txt || "-").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
-    Object.entries(bancoHorarios).forEach(([curso, semestres]) => {
-        Object.entries(semestres).forEach(([semestre, turnos]) => {
-            if (Array.isArray(turnos)) return;
-            Object.entries(turnos).forEach(([turno, aulas]) => {
-                aulas.forEach(a => {
-                    const limpar = txt => String(txt || "-").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-                    linhasCSV.push(`${curso};${semestre};${turno};${limpar(a.hora)};${limpar(a.seg)};${limpar(a.ter)};${limpar(a.qua)};${limpar(a.qui)};${limpar(a.sex)}`);
+    Object.entries(bancoHorarios).forEach(([curso, nivel1]) => {
+        Object.entries(nivel1).forEach(([chave1, conteudo1]) => {
+            if (["1", "2", "3"].includes(chave1)) {
+                // Nova estrutura: curso -> ano -> semestre -> turno
+                const ano = `${chave1}º Ano`;
+                Object.entries(conteudo1).forEach(([semestre, turnos]) => {
+                    if (Array.isArray(turnos)) return;
+                    Object.entries(turnos).forEach(([turno, aulas]) => {
+                        aulas.forEach(a => {
+                            linhasCSV.push(`${curso};${ano};${semestre};${turno};${limpar(a.hora)};${limpar(a.seg)};${limpar(a.ter)};${limpar(a.qua)};${limpar(a.qui)};${limpar(a.sex)}`);
+                        });
+                    });
                 });
-            });
+            } else {
+                // Compatibilidade com registros antigos sem nível de ano
+                const semestre = chave1;
+                if (Array.isArray(conteudo1)) return;
+                Object.entries(conteudo1).forEach(([turno, aulas]) => {
+                    aulas.forEach(a => {
+                        linhasCSV.push(`${curso};1º Ano;${semestre};${turno};${limpar(a.hora)};${limpar(a.seg)};${limpar(a.ter)};${limpar(a.qua)};${limpar(a.qui)};${limpar(a.sex)}`);
+                    });
+                });
+            }
         });
     });
 

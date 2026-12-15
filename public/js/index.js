@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONTROLE DE VERSÃO E SEED DA GRADE OFICIAL (IFMA SJR - 2026.2)
 // =========================================================================
-const VERSAO_BANCO_OFICIAL = "2026.2_OFICIAL_MYSQL_ONLY";
+const VERSAO_BANCO_OFICIAL = "2026.2_OFICIAL_POR_ANO_V1";
 
 // Remove qualquer rastro de usuários simulados antigos do navegador
 localStorage.removeItem('usuariosSimulados');
@@ -84,442 +84,725 @@ const professoresIFMAPadrao = [
 ];
 
 // =========================================================================
-// 2. GRADE HORÁRIA OFICIAL 2026.2 (TURMAS_2026.2.PDF)
+// 2. GRADE HORÁRIA OFICIAL 2026.2 SEPARADA POR CURSO, ANO (1º, 2º, 3º) E TURNO
 // =========================================================================
 const bancoHorariosPadrao = {
     informatica: {
-        atual: {
-            manha: [
-                {
-                    hora: "07:10 - 08:00",
-                    seg: "Química 1<span class='professor'>Debora Macedo (Sala 04)</span>",
-                    ter: "Geografia 1<span class='professor'>Reginaldo (Sala 04)</span>",
-                    qua: "Informática Básica<span class='professor'>Gerson (Laboratório 1)</span>",
-                    qui: "Matemática 1<span class='professor'>Ronald (Sala 04)</span>",
-                    sex: "Programação I<span class='professor'>Plácido (Laboratório 1)</span>"
-                },
-                {
-                    hora: "08:00 - 08:50",
-                    seg: "Química 1<span class='professor'>Debora Macedo (Sala 04)</span>",
-                    ter: "Geografia 1<span class='professor'>Reginaldo (Sala 04)</span>",
-                    qua: "Informática Básica<span class='professor'>Gerson (Laboratório 1)</span>",
-                    qui: "Matemática 1<span class='professor'>Ronald (Sala 04)</span>",
-                    sex: "Programação I<span class='professor'>Plácido (Laboratório 1)</span>"
-                },
-                {
-                    hora: "08:50 - 09:40",
-                    seg: "Física 1<span class='professor'>Flávio (Sala 04)</span>",
-                    ter: "Biologia 1<span class='professor'>Weline (Sala 04)</span>",
-                    qua: "Redes de Computadores<span class='professor'>Artur (Laboratório 1)</span>",
-                    qui: "Matemática 1<span class='professor'>Ronald (Sala 04)</span>",
-                    sex: "Língua Espanhola I<span class='professor'>Keylla Lima (Sala 04)</span>"
-                },
-                {
-                    hora: "10:00 - 10:50",
-                    seg: "Física 1<span class='professor'>Flávio (Sala 04)</span>",
-                    ter: "Biologia 1<span class='professor'>Weline (Sala 04)</span>",
-                    qua: "Redes de Computadores<span class='professor'>Artur (Laboratório 1)</span>",
-                    qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 04)</span>",
-                    sex: "Língua Espanhola I<span class='professor'>Keylla Lima (Sala 04)</span>"
-                },
-                {
-                    hora: "10:50 - 11:40",
-                    seg: "Programação WEB<span class='professor'>Tâmara (Laboratório 1)</span>",
-                    ter: "Arte I<span class='professor'>Rejane Santos (Sala 04)</span>",
-                    qua: "Sociologia 1<span class='professor'>Dayana (Sala 04)</span>",
-                    qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 04)</span>",
-                    sex: "História 1<span class='professor'>Aretusa (Sala 04)</span>"
-                },
-                {
-                    hora: "11:40 - 12:30",
-                    seg: "Programação WEB<span class='professor'>Tâmara (Laboratório 1)</span>",
-                    ter: "Arte I<span class='professor'>Rejane Santos (Sala 04)</span>",
-                    qua: "Sociologia 1<span class='professor'>Dayana (Sala 04)</span>",
-                    qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 04)</span>",
-                    sex: "História 1<span class='professor'>Aretusa (Sala 04)</span>"
-                }
-            ],
-            tarde: [
-                {
-                    hora: "13:10 - 14:00",
-                    seg: "Engenharia de Software (2º Ano)<span class='professor'>Eduardo (Laboratório 1)</span>",
-                    ter: "Projeto de Desenv. Sistema I (2º Ano)<span class='professor'>Tâmara (Laboratório 1)</span>",
-                    qua: "Química 2 (2º Ano) / Química 3 (3º Ano)<span class='professor'>Aparecida (Sala 03) / Meirinalva (Sala 04)</span>",
-                    qui: "Língua Portuguesa 2 (2º Ano)<span class='professor'>Luana Alves (Sala 03)</span>",
-                    sex: "Banco de Dados (2º Ano) / Infra. Redes (3º)<span class='professor'>Karoline Leão (Lab. 1) / Tâmara (Lab. 2)</span>"
-                },
-                {
-                    hora: "14:00 - 14:50",
-                    seg: "Engenharia de Software (2º Ano)<span class='professor'>Eduardo (Laboratório 1)</span>",
-                    ter: "Projeto de Desenv. Sistema I (2º Ano)<span class='professor'>Tâmara (Laboratório 1)</span>",
-                    qua: "Química 2 (2º Ano) / Química 3 (3º Ano)<span class='professor'>Aparecida (Sala 03) / Meirinalva (Sala 04)</span>",
-                    qui: "Língua Portuguesa 2 (2º Ano)<span class='professor'>Luana Alves (Sala 03)</span>",
-                    sex: "Banco de Dados (2º Ano) / Infra. Redes (3º)<span class='professor'>Karoline Leão (Lab. 1) / Tâmara (Lab. 2)</span>"
-                },
-                {
-                    hora: "14:50 - 15:40",
-                    seg: "Física 2 (2º Ano) / Proj. Sistema II (3º)<span class='professor'>Luzyanne (Sala 03) / Karoline Leão (Lab. 1)</span>",
-                    ter: "Projeto de Desenv. Sistema I (2º Ano)<span class='professor'>Tâmara (Laboratório 1)</span>",
-                    qua: "Sociologia 2 (2º Ano) / Geografia 3 (3º)<span class='professor'>Alcione (Sala 03) / Flávya (Sala 04)</span>",
-                    qui: "Língua Portuguesa 2 (2º Ano)<span class='professor'>Luana Alves (Sala 03)</span>",
-                    sex: "Língua Inglesa 1 (2º) / Port. Lit. 3 (3º)<span class='professor'>Carvalho Jr (Sala 03) / Luana Alves (Sala 04)</span>"
-                },
-                {
-                    hora: "16:00 - 16:50",
-                    seg: "Física 2 (2º Ano) / Proj. Sistema II (3º)<span class='professor'>Luzyanne (Sala 03) / Karoline Leão (Lab. 1)</span>",
-                    ter: "Projeto de Desenv. Sistema I (2º Ano)<span class='professor'>Tâmara (Laboratório 1)</span>",
-                    qua: "Sociologia 2 (2º Ano) / Geografia 3 (3º)<span class='professor'>Alcione (Sala 03) / Flávya (Sala 04)</span>",
-                    qui: "Matemática 2 (2º Ano)<span class='professor'>Glauco (Sala 03)</span>",
-                    sex: "Língua Inglesa 1 (2º) / Port. Lit. 3 (3º)<span class='professor'>Carvalho Jr (Sala 03) / Luana Alves (Sala 04)</span>"
-                },
-                {
-                    hora: "16:50 - 17:40",
-                    seg: "Geografia 2 (2º) / Empreendedorismo (3º)<span class='professor'>Flavya (Sala 03) / Cláudio (Sala 04)</span>",
-                    ter: "História 2 (2º Ano) / História 3 (3º Ano)<span class='professor'>Fábia Holanda (Sala 03) / Carlos Eduardo (Sala 04)</span>",
-                    qua: "Biologia 2 (2º) / Programação III (3º)<span class='professor'>Vilena (Sala 03) / Eduardo (Laboratório 2)</span>",
-                    qui: "Matemática 2 (2º Ano)<span class='professor'>Glauco (Sala 03)</span>",
-                    sex: "Programação II (2º) / Port. Lit. 3 (3º)<span class='professor'>Plácido (Lab. 1) / Luana Alves (Sala 04)</span>"
-                },
-                {
-                    hora: "17:40 - 18:30",
-                    seg: "Geografia 2 (2º) / Empreendedorismo (3º)<span class='professor'>Flavya (Sala 03) / Cláudio (Sala 04)</span>",
-                    ter: "História 2 (2º Ano) / História 3 (3º Ano)<span class='professor'>Fábia Holanda (Sala 03) / Carlos Eduardo (Sala 04)</span>",
-                    qua: "Biologia 2 (2º) / Programação III (3º)<span class='professor'>Vilena (Sala 03) / Eduardo (Laboratório 2)</span>",
-                    qui: "Matemática 2 (2º Ano)<span class='professor'>Glauco (Sala 03)</span>",
-                    sex: "Programação II (2º Ano)<span class='professor'>Plácido (Laboratório 1)</span>"
-                }
-            ],
-            noite: []
+        "1": {
+            atual: {
+                manha: [
+                    {
+                        hora: "07:10 - 08:00",
+                        seg: "Química 1<span class='professor'>Debora Macedo (Sala 04)</span>",
+                        ter: "Geografia 1<span class='professor'>Reginaldo (Sala 04)</span>",
+                        qua: "Informática Básica<span class='professor'>Gerson (Laboratório 1)</span>",
+                        qui: "Matemática 1<span class='professor'>Ronald (Sala 04)</span>",
+                        sex: "Programação I<span class='professor'>Plácido (Laboratório 1)</span>"
+                    },
+                    {
+                        hora: "08:00 - 08:50",
+                        seg: "Química 1<span class='professor'>Debora Macedo (Sala 04)</span>",
+                        ter: "Geografia 1<span class='professor'>Reginaldo (Sala 04)</span>",
+                        qua: "Informática Básica<span class='professor'>Gerson (Laboratório 1)</span>",
+                        qui: "Matemática 1<span class='professor'>Ronald (Sala 04)</span>",
+                        sex: "Programação I<span class='professor'>Plácido (Laboratório 1)</span>"
+                    },
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "Física 1<span class='professor'>Flávio (Sala 04)</span>",
+                        ter: "Biologia 1<span class='professor'>Weline (Sala 04)</span>",
+                        qua: "Redes de Computadores<span class='professor'>Artur (Laboratório 1)</span>",
+                        qui: "Matemática 1<span class='professor'>Ronald (Sala 04)</span>",
+                        sex: "Língua Espanhola I<span class='professor'>Keylla Lima (Sala 04)</span>"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "Física 1<span class='professor'>Flávio (Sala 04)</span>",
+                        ter: "Biologia 1<span class='professor'>Weline (Sala 04)</span>",
+                        qua: "Redes de Computadores<span class='professor'>Artur (Laboratório 1)</span>",
+                        qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 04)</span>",
+                        sex: "Língua Espanhola I<span class='professor'>Keylla Lima (Sala 04)</span>"
+                    },
+                    {
+                        hora: "10:50 - 11:40",
+                        seg: "Programação WEB<span class='professor'>Tâmara (Laboratório 1)</span>",
+                        ter: "Arte I<span class='professor'>Rejane Santos (Sala 04)</span>",
+                        qua: "Sociologia 1<span class='professor'>Dayana (Sala 04)</span>",
+                        qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 04)</span>",
+                        sex: "História 1<span class='professor'>Aretusa (Sala 04)</span>"
+                    },
+                    {
+                        hora: "11:40 - 12:30",
+                        seg: "Programação WEB<span class='professor'>Tâmara (Laboratório 1)</span>",
+                        ter: "Arte I<span class='professor'>Rejane Santos (Sala 04)</span>",
+                        qua: "Sociologia 1<span class='professor'>Dayana (Sala 04)</span>",
+                        qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 04)</span>",
+                        sex: "História 1<span class='professor'>Aretusa (Sala 04)</span>"
+                    }
+                ],
+                tarde: [],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
         },
-        proximo: { manha: [], tarde: [], noite: [] },
-        "2026.1": { manha: [], tarde: [], noite: [] }
+        "2": {
+            atual: {
+                manha: [],
+                tarde: [
+                    {
+                        hora: "13:10 - 14:00",
+                        seg: "Engenharia de Software<span class='professor'>Eduardo (Laboratório 1)</span>",
+                        ter: "Projeto de Desenv. Sistema I<span class='professor'>Tâmara (Laboratório 1)</span>",
+                        qua: "Química 2<span class='professor'>Aparecida (Sala 03)</span>",
+                        qui: "Língua Portuguesa 2<span class='professor'>Luana Alves (Sala 03)</span>",
+                        sex: "Banco de Dados<span class='professor'>Karoline Leão (Laboratório 1)</span>"
+                    },
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "Engenharia de Software<span class='professor'>Eduardo (Laboratório 1)</span>",
+                        ter: "Projeto de Desenv. Sistema I<span class='professor'>Tâmara (Laboratório 1)</span>",
+                        qua: "Química 2<span class='professor'>Aparecida (Sala 03)</span>",
+                        qui: "Língua Portuguesa 2<span class='professor'>Luana Alves (Sala 03)</span>",
+                        sex: "Banco de Dados<span class='professor'>Karoline Leão (Laboratório 1)</span>"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "Física 2<span class='professor'>Luzyanne (Sala 03)</span>",
+                        ter: "Projeto de Desenv. Sistema I<span class='professor'>Tâmara (Laboratório 1)</span>",
+                        qua: "Sociologia 2<span class='professor'>Alcione (Sala 03)</span>",
+                        qui: "Língua Portuguesa 2<span class='professor'>Luana Alves (Sala 03)</span>",
+                        sex: "Língua Inglesa 1<span class='professor'>Carvalho Jr (Sala 03)</span>"
+                    },
+                    {
+                        hora: "16:00 - 16:50",
+                        seg: "Física 2<span class='professor'>Luzyanne (Sala 03)</span>",
+                        ter: "Projeto de Desenv. Sistema I<span class='professor'>Tâmara (Laboratório 1)</span>",
+                        qua: "Sociologia 2<span class='professor'>Alcione (Sala 03)</span>",
+                        qui: "Matemática 2<span class='professor'>Glauco (Sala 03)</span>",
+                        sex: "Língua Inglesa 1<span class='professor'>Carvalho Jr (Sala 03)</span>"
+                    },
+                    {
+                        hora: "16:50 - 17:40",
+                        seg: "Geografia 2<span class='professor'>Flavya (Sala 03)</span>",
+                        ter: "História 2<span class='professor'>Fábia Holanda (Sala 03)</span>",
+                        qua: "Biologia 2<span class='professor'>Vilena (Sala 03)</span>",
+                        qui: "Matemática 2<span class='professor'>Glauco (Sala 03)</span>",
+                        sex: "Programação II<span class='professor'>Plácido (Laboratório 1)</span>"
+                    },
+                    {
+                        hora: "17:40 - 18:30",
+                        seg: "Geografia 2<span class='professor'>Flavya (Sala 03)</span>",
+                        ter: "História 2<span class='professor'>Fábia Holanda (Sala 03)</span>",
+                        qua: "Biologia 2<span class='professor'>Vilena (Sala 03)</span>",
+                        qui: "Matemática 2<span class='professor'>Glauco (Sala 03)</span>",
+                        sex: "Programação II<span class='professor'>Plácido (Laboratório 1)</span>"
+                    }
+                ],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
+        },
+        "3": {
+            atual: {
+                manha: [],
+                tarde: [
+                    {
+                        hora: "13:10 - 14:00",
+                        seg: "-",
+                        ter: "-",
+                        qua: "Química 3<span class='professor'>Meirinalva (Sala 04)</span>",
+                        qui: "-",
+                        sex: "Infraestrutura de Redes<span class='professor'>Tâmara (Laboratório 2)</span>"
+                    },
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "-",
+                        ter: "-",
+                        qua: "Química 3<span class='professor'>Meirinalva (Sala 04)</span>",
+                        qui: "-",
+                        sex: "Infraestrutura de Redes<span class='professor'>Tâmara (Laboratório 2)</span>"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "Projeto de Sistema II<span class='professor'>Karoline Leão (Laboratório 1)</span>",
+                        ter: "-",
+                        qua: "Geografia 3<span class='professor'>Flávya (Sala 04)</span>",
+                        qui: "-",
+                        sex: "Língua Portuguesa e Literatura 3<span class='professor'>Luana Alves (Sala 04)</span>"
+                    },
+                    {
+                        hora: "16:00 - 16:50",
+                        seg: "Projeto de Sistema II<span class='professor'>Karoline Leão (Laboratório 1)</span>",
+                        ter: "-",
+                        qua: "Geografia 3<span class='professor'>Flávya (Sala 04)</span>",
+                        qui: "-",
+                        sex: "Língua Portuguesa e Literatura 3<span class='professor'>Luana Alves (Sala 04)</span>"
+                    },
+                    {
+                        hora: "16:50 - 17:40",
+                        seg: "Empreendedorismo<span class='professor'>Cláudio (Sala 04)</span>",
+                        ter: "História 3<span class='professor'>Carlos Eduardo (Sala 04)</span>",
+                        qua: "Programação III<span class='professor'>Eduardo (Laboratório 2)</span>",
+                        qui: "-",
+                        sex: "Língua Portuguesa e Literatura 3<span class='professor'>Luana Alves (Sala 04)</span>"
+                    },
+                    {
+                        hora: "17:40 - 18:30",
+                        seg: "Empreendedorismo<span class='professor'>Cláudio (Sala 04)</span>",
+                        ter: "História 3<span class='professor'>Carlos Eduardo (Sala 04)</span>",
+                        qua: "Programação III<span class='professor'>Eduardo (Laboratório 2)</span>",
+                        qui: "-",
+                        sex: "-"
+                    }
+                ],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
+        }
     },
 
     adm: {
-        atual: {
-            manha: [
-                {
-                    hora: "07:10 - 08:00",
-                    seg: "Geografia 2<span class='professor'>Sala 05</span>",
-                    ter: "Contabilidade Geral<span class='professor'>Samuel (Sala 05)</span>",
-                    qua: "Língua Portuguesa e Literatura 2<span class='professor'>Dulce Borges (Sala 05)</span>",
-                    qui: "Marketing<span class='professor'>Claudio (Sala 05)</span>",
-                    sex: "Artes 2<span class='professor'>Meiriluce Portela (Sala 05)</span>"
-                },
-                {
-                    hora: "08:00 - 08:50",
-                    seg: "Geografia 2<span class='professor'>Sala 05</span>",
-                    ter: "Contabilidade Geral<span class='professor'>Samuel (Sala 05)</span>",
-                    qua: "Língua Portuguesa e Literatura 2<span class='professor'>Dulce Borges (Sala 05)</span>",
-                    qui: "Marketing<span class='professor'>Claudio (Sala 05)</span>",
-                    sex: "Artes 2<span class='professor'>Meiriluce Portela (Sala 05)</span>"
-                },
-                {
-                    hora: "08:50 - 09:40",
-                    seg: "Química 2<span class='professor'>Wilton (Sala 05)</span>",
-                    ter: "Língua Portuguesa e Literatura 2<span class='professor'>Dulce Borges (Sala 05)</span>",
-                    qua: "Física 2<span class='professor'>Flávio (Sala 05)</span>",
-                    qui: "Sociologia 2<span class='professor'>Dayana (Sala 05)</span>",
-                    sex: "Biologia 2<span class='professor'>Weline (Sala 05)</span>"
-                },
-                {
-                    hora: "10:00 - 10:50",
-                    seg: "Química 2<span class='professor'>Wilton (Sala 05)</span>",
-                    ter: "Física 2<span class='professor'>Flávio (Sala 05)</span>",
-                    qua: "Matemática 2<span class='professor'>Glauco (Sala 05)</span>",
-                    qui: "Sociologia 2<span class='professor'>Dayana (Sala 05)</span>",
-                    sex: "Biologia 2<span class='professor'>Weline (Sala 05)</span>"
-                },
-                {
-                    hora: "10:50 - 11:40",
-                    seg: "Língua Inglesa 2<span class='professor'>Ivana Duailibe (Sala 05)</span>",
-                    ter: "Matemática 2<span class='professor'>Glauco (Sala 05)</span>",
-                    qua: "História 2<span class='professor'>Fábia Holanda (Sala 05)</span>",
-                    qui: "Planejamento Estratégico<span class='professor'>Bruna (Sala 05)</span>",
-                    sex: "Gestão de Pessoas<span class='professor'>Virginia (Sala 05)</span>"
-                },
-                {
-                    hora: "11:40 - 12:30",
-                    seg: "Língua Inglesa 2<span class='professor'>Ivana Duailibe (Sala 05)</span>",
-                    ter: "Matemática 2<span class='professor'>Glauco (Sala 05)</span>",
-                    qua: "História 2<span class='professor'>Fábia Holanda (Sala 05)</span>",
-                    qui: "Planejamento Estratégico<span class='professor'>Bruna (Sala 05)</span>",
-                    sex: "Gestão de Pessoas<span class='professor'>Virginia (Sala 05)</span>"
-                }
-            ],
-            tarde: [
-                {
-                    hora: "13:10 - 14:00",
-                    seg: "Biologia 1 (1º Ano) / Geografia 3 (3º Ano)<span class='professor'>Jane Lindoso (Sala 01) / Flávya (Sala 02)</span>",
-                    ter: "Física 1 (1º Ano) / Finanças Corp. (3º Ano)<span class='professor'>Jhose Costa (Sala 01) / Isabel (Sala 02)</span>",
-                    qua: "Arte 1 (1º Ano) / Língua Espanhola 1 (3º)<span class='professor'>Rejane Santos (Sala 01) / Suzany (Sala 02)</span>",
-                    qui: "Matemática 1 (1º Ano) / Port. Lit. 3 (3º Ano)<span class='professor'>Glauco (Sala 01) / Alexsandra Lins (Sala 02)</span>",
-                    sex: "Teoria Geral da Adm. (1º) / Biologia 3 (3º)<span class='professor'>Analya (Sala 01) / Weline (Sala 02)</span>"
-                },
-                {
-                    hora: "14:00 - 14:50",
-                    seg: "Biologia 1 (1º Ano) / Geografia 3 (3º Ano)<span class='professor'>Jane Lindoso (Sala 01) / Flávya (Sala 02)</span>",
-                    ter: "Física 1 (1º Ano) / Finanças Corp. (3º Ano)<span class='professor'>Jhose Costa (Sala 01) / Isabel (Sala 02)</span>",
-                    qua: "Arte 1 (1º Ano) / Língua Espanhola 1 (3º)<span class='professor'>Rejane Santos (Sala 01) / Suzany (Sala 02)</span>",
-                    qui: "Matemática 1 (1º Ano) / Port. Lit. 3 (3º Ano)<span class='professor'>Glauco (Sala 01) / Alexsandra Lins (Sala 02)</span>",
-                    sex: "Teoria Geral da Adm. (1º) / Biologia 3 (3º)<span class='professor'>Analya (Sala 01) / Weline (Sala 02)</span>"
-                },
-                {
-                    hora: "14:50 - 15:40",
-                    seg: "Sociologia 1 (1º) / Sustentabilidade (3º)<span class='professor'>Alcione Costa (Sala 01) / Edalton (Sala 02)</span>",
-                    ter: "Geografia 1 (1º Ano) / Química 3 (3º Ano)<span class='professor'>Reginaldo (Sala 01) / Wilton (Sala 02)</span>",
-                    qua: "Língua Inglesa 1 (1º) / História 3 (3º Ano)<span class='professor'>Alexsandra Lins (Sala 01) / Carlos Eduardo (Sala 02)</span>",
-                    qui: "Matemática 1 (1º Ano) / Port. Lit. 3 (3º Ano)<span class='professor'>Glauco (Sala 01) / Alexsandra Lins (Sala 02)</span>",
-                    sex: "Filosofia 1 (1º) / Gestão de Pessoas (3º)<span class='professor'>Edvan Ferreira (Sala 01) / Virginia (Sala 02)</span>"
-                },
-                {
-                    hora: "16:00 - 16:50",
-                    seg: "Sociologia 1 (1º) / Sustentabilidade (3º)<span class='professor'>Alcione Costa (Sala 01) / Edalton (Sala 02)</span>",
-                    ter: "Geografia 1 (1º Ano) / Química 3 (3º Ano)<span class='professor'>Reginaldo (Sala 01) / Wilton (Sala 02)</span>",
-                    qua: "Língua Inglesa 1 (1º) / História 3 (3º Ano)<span class='professor'>Alexsandra Lins (Sala 01) / Carlos Eduardo (Sala 02)</span>",
-                    qui: "Língua Port. 1 (1º) / Matemática 3 (3º Ano)<span class='professor'>Carvalho Jr (Sala 01) / Vilson (Sala 02)</span>",
-                    sex: "Filosofia 1 (1º) / Gestão de Pessoas (3º)<span class='professor'>Edvan Ferreira (Sala 01) / Virginia (Sala 02)</span>"
-                },
-                {
-                    hora: "16:50 - 17:40",
-                    seg: "Introdução ao Direito (1º) / Física 3 (3º)<span class='professor'>Ronaldo (Sala 01) / Chagas (Sala 02)</span>",
-                    ter: "Química 1 (1º) / Gestão da Produção (3º)<span class='professor'>Wilton (Sala 01) / Karina (Sala 02)</span>",
-                    qua: "História 1 (1º) / Língua Inglesa 3 (3º Ano)<span class='professor'>Aretusa (Sala 01) / Neuma Cunha (Sala 02)</span>",
-                    qui: "Língua Port. 1 (1º) / Matemática 3 (3º Ano)<span class='professor'>Carvalho Jr (Sala 01) / Vilson (Sala 02)</span>",
-                    sex: "Gestão de Compras e Materiais (3º Ano)<span class='professor'>Luzimar (Sala 02)</span>"
-                },
-                {
-                    hora: "17:40 - 18:30",
-                    seg: "Introdução ao Direito (1º) / Física 3 (3º)<span class='professor'>Ronaldo (Sala 01) / Chagas (Sala 02)</span>",
-                    ter: "Química 1 (1º) / Gestão da Produção (3º)<span class='professor'>Wilton (Sala 01) / Karina (Sala 02)</span>",
-                    qua: "História 1 (1º) / Língua Inglesa 3 (3º Ano)<span class='professor'>Aretusa (Sala 01) / Neuma Cunha (Sala 02)</span>",
-                    qui: "Língua Port. 1 (1º) / Matemática 3 (3º Ano)<span class='professor'>Carvalho Jr (Sala 01) / Vilson (Sala 02)</span>",
-                    sex: "Sociologia 1 (1º) / Gestão Compras (3º)<span class='professor'>Alcione Costa (Sala 01) / Luzimar (Sala 02)</span>"
-                }
-            ],
-            noite: [
-                {
-                    hora: "19:00 - 20:00",
-                    seg: "Contabilidade Financeira (2º Per.) / Empreendedorismo (4º Per.)<span class='professor'>Isabel Marques (Sala 02) / Anderson (Sala 03)</span>",
-                    ter: "Tecnologias da Inf. (2º) / Economia (4º) / Gestão Projetos (6º)<span class='professor'>Sidney (Sala 02) / Maranhão (Sala 03) / Karina (Sala 04)</span>",
-                    qua: "Gestão de Pessoas (2º) / Proj. Integrador II (4º) / E-commerce (6º)<span class='professor'>Virginia (Sala 02) / Bruna & Edalton (Sala 03) / Maranhão (Sala 04)</span>",
-                    qui: "Estatística (2º) / Logística (4º) / Optativa II - Inglês (6º)<span class='professor'>Vilson Morais (Sala 02) / Cláudio Pereira (Sala 03) / Alexsandra (Sala 04)</span>",
-                    sex: "Proj. Integrador I (2º) / Gestão Marketing (4º) / Ética Prof. (6º)<span class='professor'>Analya, Karina, Fabia (Sala 02) / Luzimar (Sala 03) / Edvan (Sala 04)</span>"
-                },
-                {
-                    hora: "20:00 - 21:00",
-                    seg: "Contabilidade Financeira (2º Per.) / Empreendedorismo (4º Per.) / Libras (6º)<span class='professor'>Isabel Marques (Sala 02) / Anderson (Sala 03) / Cleo (Sala 04)</span>",
-                    ter: "Tecnologias da Inf. (2º) / Economia (4º) / Gestão Projetos (6º)<span class='professor'>Sidney (Sala 02) / Maranhão (Sala 03) / Karina (Sala 04)</span>",
-                    qua: "Gestão de Pessoas (2º) / Proj. Integrador II (4º) / E-commerce (6º)<span class='professor'>Virginia (Sala 02) / Bruna & Edalton (Sala 03) / Maranhão (Sala 04)</span>",
-                    qui: "Estatística (2º) / Logística (4º) / Optativa II - Inglês (6º)<span class='professor'>Vilson Morais (Sala 02) / Cláudio Pereira (Sala 03) / Alexsandra (Sala 04)</span>",
-                    sex: "Proj. Integrador I (2º) / Gestão Marketing (4º) / Ética Prof. (6º)<span class='professor'>Analya, Karina, Fabia (Sala 02) / Luzimar (Sala 03) / Edvan (Sala 04)</span>"
-                },
-                {
-                    hora: "21:00 - 22:00",
-                    seg: "Contabilidade Financeira (2º Per.) / Empreendedorismo (4º Per.) / Libras (6º)<span class='professor'>Isabel Marques (Sala 02) / Anderson (Sala 03) / Cleo (Sala 04)</span>",
-                    ter: "Tecnologias da Inf. (2º) / Economia (4º) / Gestão Projetos (6º)<span class='professor'>Sidney (Sala 02) / Maranhão (Sala 03) / Karina (Sala 04)</span>",
-                    qua: "Gestão de Pessoas (2º) / Proj. Integrador II (4º) / Tópicos Esp. (6º)<span class='professor'>Virginia (Sala 02) / Bruna & Edalton (Sala 03) / Arimateia (Sala 04)</span>",
-                    qui: "Estatística (2º) / Logística (4º) / Optativa II - Inglês (6º)<span class='professor'>Vilson Morais (Sala 02) / Cláudio Pereira (Sala 03) / Alexsandra (Sala 04)</span>",
-                    sex: "Proj. Integrador I (2º) / Gestão Marketing (4º) / Ética Prof. (6º)<span class='professor'>Analya, Karina, Fabia (Sala 02) / Luzimar (Sala 03) / Edvan (Sala 04)</span>"
-                }
-            ]
+        "1": {
+            atual: {
+                manha: [],
+                tarde: [
+                    {
+                        hora: "13:10 - 14:00",
+                        seg: "Biologia 1<span class='professor'>Jane Lindoso (Sala 01)</span>",
+                        ter: "Física 1<span class='professor'>Jhose Costa (Sala 01)</span>",
+                        qua: "Arte 1<span class='professor'>Rejane Santos (Sala 01)</span>",
+                        qui: "Matemática 1<span class='professor'>Glauco (Sala 01)</span>",
+                        sex: "Teoria Geral da Administração<span class='professor'>Analya (Sala 01)</span>"
+                    },
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "Biologia 1<span class='professor'>Jane Lindoso (Sala 01)</span>",
+                        ter: "Física 1<span class='professor'>Jhose Costa (Sala 01)</span>",
+                        qua: "Arte 1<span class='professor'>Rejane Santos (Sala 01)</span>",
+                        qui: "Matemática 1<span class='professor'>Glauco (Sala 01)</span>",
+                        sex: "Teoria Geral da Administração<span class='professor'>Analya (Sala 01)</span>"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "Sociologia 1<span class='professor'>Alcione Costa (Sala 01)</span>",
+                        ter: "Geografia 1<span class='professor'>Reginaldo (Sala 01)</span>",
+                        qua: "Língua Inglesa 1<span class='professor'>Alexsandra Lins (Sala 01)</span>",
+                        qui: "Matemática 1<span class='professor'>Glauco (Sala 01)</span>",
+                        sex: "Filosofia 1<span class='professor'>Edvan Ferreira (Sala 01)</span>"
+                    },
+                    {
+                        hora: "16:00 - 16:50",
+                        seg: "Sociologia 1<span class='professor'>Alcione Costa (Sala 01)</span>",
+                        ter: "Geografia 1<span class='professor'>Reginaldo (Sala 01)</span>",
+                        qua: "Língua Inglesa 1<span class='professor'>Alexsandra Lins (Sala 01)</span>",
+                        qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 01)</span>",
+                        sex: "Filosofia 1<span class='professor'>Edvan Ferreira (Sala 01)</span>"
+                    },
+                    {
+                        hora: "16:50 - 17:40",
+                        seg: "Introdução ao Direito<span class='professor'>Ronaldo (Sala 01)</span>",
+                        ter: "Química 1<span class='professor'>Wilton (Sala 01)</span>",
+                        qua: "História 1<span class='professor'>Aretusa (Sala 01)</span>",
+                        qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 01)</span>",
+                        sex: "-"
+                    },
+                    {
+                        hora: "17:40 - 18:30",
+                        seg: "Introdução ao Direito<span class='professor'>Ronaldo (Sala 01)</span>",
+                        ter: "Química 1<span class='professor'>Wilton (Sala 01)</span>",
+                        qua: "História 1<span class='professor'>Aretusa (Sala 01)</span>",
+                        qui: "Língua Portuguesa 1<span class='professor'>Carvalho Jr (Sala 01)</span>",
+                        sex: "Sociologia 1<span class='professor'>Alcione Costa (Sala 01)</span>"
+                    }
+                ],
+                noite: [
+                    {
+                        hora: "19:00 - 20:00",
+                        seg: "Contabilidade Financeira (2º Per.) / Empreendedorismo (4º Per.)<span class='professor'>Isabel Marques (Sala 02) / Anderson (Sala 03)</span>",
+                        ter: "Tecnologias da Inf. (2º) / Economia (4º) / Gestão Projetos (6º)<span class='professor'>Sidney (Sala 02) / Maranhão (Sala 03) / Karina (Sala 04)</span>",
+                        qua: "Gestão de Pessoas (2º) / Proj. Integrador II (4º) / E-commerce (6º)<span class='professor'>Virginia (Sala 02) / Bruna & Edalton (Sala 03) / Maranhão (Sala 04)</span>",
+                        qui: "Estatística (2º) / Logística (4º) / Optativa II - Inglês (6º)<span class='professor'>Vilson Morais (Sala 02) / Cláudio Pereira (Sala 03) / Alexsandra (Sala 04)</span>",
+                        sex: "Proj. Integrador I (2º) / Gestão Marketing (4º) / Ética Prof. (6º)<span class='professor'>Analya, Karina, Fabia (Sala 02) / Luzimar (Sala 03) / Edvan (Sala 04)</span>"
+                    },
+                    {
+                        hora: "20:00 - 21:00",
+                        seg: "Contabilidade Financeira (2º Per.) / Empreendedorismo (4º Per.) / Libras (6º)<span class='professor'>Isabel Marques (Sala 02) / Anderson (Sala 03) / Cleo (Sala 04)</span>",
+                        ter: "Tecnologias da Inf. (2º) / Economia (4º) / Gestão Projetos (6º)<span class='professor'>Sidney (Sala 02) / Maranhão (Sala 03) / Karina (Sala 04)</span>",
+                        qua: "Gestão de Pessoas (2º) / Proj. Integrador II (4º) / E-commerce (6º)<span class='professor'>Virginia (Sala 02) / Bruna & Edalton (Sala 03) / Maranhão (Sala 04)</span>",
+                        qui: "Estatística (2º) / Logística (4º) / Optativa II - Inglês (6º)<span class='professor'>Vilson Morais (Sala 02) / Cláudio Pereira (Sala 03) / Alexsandra (Sala 04)</span>",
+                        sex: "Proj. Integrador I (2º) / Gestão Marketing (4º) / Ética Prof. (6º)<span class='professor'>Analya, Karina, Fabia (Sala 02) / Luzimar (Sala 03) / Edvan (Sala 04)</span>"
+                    },
+                    {
+                        hora: "21:00 - 22:00",
+                        seg: "Contabilidade Financeira (2º Per.) / Empreendedorismo (4º Per.) / Libras (6º)<span class='professor'>Isabel Marques (Sala 02) / Anderson (Sala 03) / Cleo (Sala 04)</span>",
+                        ter: "Tecnologias da Inf. (2º) / Economia (4º) / Gestão Projetos (6º)<span class='professor'>Sidney (Sala 02) / Maranhão (Sala 03) / Karina (Sala 04)</span>",
+                        qua: "Gestão de Pessoas (2º) / Proj. Integrador II (4º) / Tópicos Esp. (6º)<span class='professor'>Virginia (Sala 02) / Bruna & Edalton (Sala 03) / Arimateia (Sala 04)</span>",
+                        qui: "Estatística (2º) / Logística (4º) / Optativa II - Inglês (6º)<span class='professor'>Vilson Morais (Sala 02) / Cláudio Pereira (Sala 03) / Alexsandra (Sala 04)</span>",
+                        sex: "Proj. Integrador I (2º) / Gestão Marketing (4º) / Ética Prof. (6º)<span class='professor'>Analya, Karina, Fabia (Sala 02) / Luzimar (Sala 03) / Edvan (Sala 04)</span>"
+                    }
+                ]
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
         },
-        proximo: { manha: [], tarde: [], noite: [] },
-        "2026.1": { manha: [], tarde: [], noite: [] }
+        "2": {
+            atual: {
+                manha: [
+                    {
+                        hora: "07:10 - 08:00",
+                        seg: "Geografia 2<span class='professor'>Sala 05</span>",
+                        ter: "Contabilidade Geral<span class='professor'>Samuel (Sala 05)</span>",
+                        qua: "Língua Portuguesa e Literatura 2<span class='professor'>Dulce Borges (Sala 05)</span>",
+                        qui: "Marketing<span class='professor'>Claudio (Sala 05)</span>",
+                        sex: "Artes 2<span class='professor'>Meiriluce Portela (Sala 05)</span>"
+                    },
+                    {
+                        hora: "08:00 - 08:50",
+                        seg: "Geografia 2<span class='professor'>Sala 05</span>",
+                        ter: "Contabilidade Geral<span class='professor'>Samuel (Sala 05)</span>",
+                        qua: "Língua Portuguesa e Literatura 2<span class='professor'>Dulce Borges (Sala 05)</span>",
+                        qui: "Marketing<span class='professor'>Claudio (Sala 05)</span>",
+                        sex: "Artes 2<span class='professor'>Meiriluce Portela (Sala 05)</span>"
+                    },
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "Química 2<span class='professor'>Wilton (Sala 05)</span>",
+                        ter: "Língua Portuguesa e Literatura 2<span class='professor'>Dulce Borges (Sala 05)</span>",
+                        qua: "Física 2<span class='professor'>Flávio (Sala 05)</span>",
+                        qui: "Sociologia 2<span class='professor'>Dayana (Sala 05)</span>",
+                        sex: "Biologia 2<span class='professor'>Weline (Sala 05)</span>"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "Química 2<span class='professor'>Wilton (Sala 05)</span>",
+                        ter: "Física 2<span class='professor'>Flávio (Sala 05)</span>",
+                        qua: "Matemática 2<span class='professor'>Glauco (Sala 05)</span>",
+                        qui: "Sociologia 2<span class='professor'>Dayana (Sala 05)</span>",
+                        sex: "Biologia 2<span class='professor'>Weline (Sala 05)</span>"
+                    },
+                    {
+                        hora: "10:50 - 11:40",
+                        seg: "Língua Inglesa 2<span class='professor'>Ivana Duailibe (Sala 05)</span>",
+                        ter: "Matemática 2<span class='professor'>Glauco (Sala 05)</span>",
+                        qua: "História 2<span class='professor'>Fábia Holanda (Sala 05)</span>",
+                        qui: "Planejamento Estratégico<span class='professor'>Bruna (Sala 05)</span>",
+                        sex: "Gestão de Pessoas<span class='professor'>Virginia (Sala 05)</span>"
+                    },
+                    {
+                        hora: "11:40 - 12:30",
+                        seg: "Língua Inglesa 2<span class='professor'>Ivana Duailibe (Sala 05)</span>",
+                        ter: "Matemática 2<span class='professor'>Glauco (Sala 05)</span>",
+                        qua: "História 2<span class='professor'>Fábia Holanda (Sala 05)</span>",
+                        qui: "Planejamento Estratégico<span class='professor'>Bruna (Sala 05)</span>",
+                        sex: "Gestão de Pessoas<span class='professor'>Virginia (Sala 05)</span>"
+                    }
+                ],
+                tarde: [],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
+        },
+        "3": {
+            atual: {
+                manha: [],
+                tarde: [
+                    {
+                        hora: "13:10 - 14:00",
+                        seg: "Geografia 3<span class='professor'>Flávya (Sala 02)</span>",
+                        ter: "Finanças Corporativas<span class='professor'>Isabel Marques (Sala 02)</span>",
+                        qua: "Língua Espanhola 1<span class='professor'>Suzany (Sala 02)</span>",
+                        qui: "Língua Portuguesa e Literatura 3<span class='professor'>Alexsandra Lins (Sala 02)</span>",
+                        sex: "Biologia 3<span class='professor'>Weline (Sala 02)</span>"
+                    },
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "Geografia 3<span class='professor'>Flávya (Sala 02)</span>",
+                        ter: "Finanças Corporativas<span class='professor'>Isabel Marques (Sala 02)</span>",
+                        qua: "Língua Espanhola 1<span class='professor'>Suzany (Sala 02)</span>",
+                        qui: "Língua Portuguesa e Literatura 3<span class='professor'>Alexsandra Lins (Sala 02)</span>",
+                        sex: "Biologia 3<span class='professor'>Weline (Sala 02)</span>"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "Sustentabilidade<span class='professor'>Edalton (Sala 02)</span>",
+                        ter: "Química 3<span class='professor'>Wilton (Sala 02)</span>",
+                        qua: "História 3<span class='professor'>Carlos Eduardo (Sala 02)</span>",
+                        qui: "Língua Portuguesa e Literatura 3<span class='professor'>Alexsandra Lins (Sala 02)</span>",
+                        sex: "Gestão de Pessoas<span class='professor'>Virginia (Sala 02)</span>"
+                    },
+                    {
+                        hora: "16:00 - 16:50",
+                        seg: "Sustentabilidade<span class='professor'>Edalton (Sala 02)</span>",
+                        ter: "Química 3<span class='professor'>Wilton (Sala 02)</span>",
+                        qua: "História 3<span class='professor'>Carlos Eduardo (Sala 02)</span>",
+                        qui: "Matemática 3<span class='professor'>Vilson Morais (Sala 02)</span>",
+                        sex: "Gestão de Pessoas<span class='professor'>Virginia (Sala 02)</span>"
+                    },
+                    {
+                        hora: "16:50 - 17:40",
+                        seg: "Física 3<span class='professor'>Chagas (Sala 02)</span>",
+                        ter: "Gestão da Produção<span class='professor'>Karina (Sala 02)</span>",
+                        qua: "Língua Inglesa 3<span class='professor'>Neuma Cunha (Sala 02)</span>",
+                        qui: "Matemática 3<span class='professor'>Vilson Morais (Sala 02)</span>",
+                        sex: "Gestão de Compras e Materiais<span class='professor'>Luzimar (Sala 02)</span>"
+                    },
+                    {
+                        hora: "17:40 - 18:30",
+                        seg: "Física 3<span class='professor'>Chagas (Sala 02)</span>",
+                        ter: "Gestão da Produção<span class='professor'>Karina (Sala 02)</span>",
+                        qua: "Língua Inglesa 3<span class='professor'>Neuma Cunha (Sala 02)</span>",
+                        qui: "Matemática 3<span class='professor'>Vilson Morais (Sala 02)</span>",
+                        sex: "Gestão de Compras e Materiais<span class='professor'>Luzimar (Sala 02)</span>"
+                    }
+                ],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
+        }
     },
 
     jogos: {
-        atual: {
-            manha: [
-                {
-                    hora: "07:10 - 08:00",
-                    seg: "Física 2 (2º Ano) / Empreendedorismo (3º Ano)<span class='professor'>Flávio (Sala 01) / Karina (Sala 02)</span>",
-                    ter: "Matemática 2 (2º) / Análise e Proj. Jogos (3º)<span class='professor'>Glauco (Sala 01) / De Paula (Laboratório 1)</span>",
-                    qua: "Desenv. Personagens, Narrativas e Sonorização (2º)<span class='professor'>Alexsandra Lins (Sala 01)</span>",
-                    qui: "Língua Portuguesa 2 (2º) / Proj. Desenv. Jogos II (3º)<span class='professor'>Luana (Sala 01) / Artur (Laboratório 1)</span>",
-                    sex: "Língua Inglesa 2 (2º) / Filosofia 1 (3º)<span class='professor'>Carvalho Jr (Sala 01) / Gláucio (Sala 02)</span>"
-                },
-                {
-                    hora: "08:00 - 08:50",
-                    seg: "Física 2 (2º Ano) / Empreendedorismo (3º Ano)<span class='professor'>Flávio (Sala 01) / Karina (Sala 02)</span>",
-                    ter: "Matemática 2 (2º) / Análise e Proj. Jogos (3º)<span class='professor'>Glauco (Sala 01) / De Paula (Laboratório 1)</span>",
-                    qua: "Desenv. Personagens, Narrativas e Sonorização (2º)<span class='professor'>Alexsandra Lins (Sala 01)</span>",
-                    qui: "Língua Portuguesa 2 (2º) / Proj. Desenv. Jogos II (3º)<span class='professor'>Luana (Sala 01) / Artur (Laboratório 1)</span>",
-                    sex: "Língua Inglesa 2 (2º) / Filosofia 1 (3º)<span class='professor'>Carvalho Jr (Sala 01) / Gláucio (Sala 02)</span>"
-                },
-                {
-                    hora: "08:50 - 09:40",
-                    seg: "Biologia 2 (2º Ano) / Biologia 3 (3º Ano)<span class='professor'>Weline (Sala 01) / Jane Lindoso (Sala 02)</span>",
-                    ter: "Geografia 2 (2º) / Análise e Proj. Jogos (3º)<span class='professor'>A definir (Sala 01) / De Paula (Laboratório 1)</span>",
-                    qua: "Espanhol (3º Ano)<span class='professor'>Suzany (Sala 02)</span>",
-                    qui: "Língua Portuguesa 2 (2º) / Proj. Desenv. Jogos II (3º)<span class='professor'>Luana (Sala 01) / Artur (Laboratório 1)</span>",
-                    sex: "Geografia 2 (2º) / Tópicos Avançados Jogos (3º)<span class='professor'>Sala 01 / Artur (Laboratório 1)</span>"
-                },
-                {
-                    hora: "10:00 - 10:50",
-                    seg: "Biologia 2 (2º Ano) / Biologia 3 (3º Ano)<span class='professor'>Weline (Sala 01) / Jane Lindoso (Sala 02)</span>",
-                    ter: "Geografia 2 (2º) / Língua Portuguesa 3 (3º)<span class='professor'>A definir (Sala 01) / Luana Alves (Sala 02)</span>",
-                    qua: "Programação de Jogos II (2º) / Espanhol (3º)<span class='professor'>De Paula (Laboratório 1) / Suzany (Sala 02)</span>",
-                    qui: "Proj. Desenv. Jogos I (2º) / Matemática 3 (3º)<span class='professor'>Artur (Laboratório 1) / Ronald (Sala 02)</span>",
-                    sex: "Geografia 2 (2º) / Tópicos Avançados Jogos (3º)<span class='professor'>Sala 01 / Artur (Laboratório 1)</span>"
-                },
-                {
-                    hora: "10:50 - 11:40",
-                    seg: "Química 2 (2º Ano) / Física 3 (3º Ano)<span class='professor'>Aparecida (Sala 01) / Chagas (Sala 02)</span>",
-                    ter: "Arte 2 (2º Ano) / Língua Portuguesa 3 (3º)<span class='professor'>Mayara Anunciação (Sala 01) / Luana Alves (Sala 02)</span>",
-                    qua: "Programação de Jogos II (2º) / História 3 (3º)<span class='professor'>De Paula (Laboratório 1) / Carlos Eduardo (Sala 02)</span>",
-                    qui: "Proj. Desenv. Jogos I (2º) / Matemática 3 (3º)<span class='professor'>Artur (Laboratório 1) / Ronald (Sala 02)</span>",
-                    sex: "Modelagem 3D (2º Ano) / Química 3 (3º Ano)<span class='professor'>Artur (Laboratório 1) / Meirinalva (Sala 02)</span>"
-                },
-                {
-                    hora: "11:40 - 12:30",
-                    seg: "Química 2 (2º Ano) / Física 3 (3º Ano)<span class='professor'>Aparecida (Sala 01) / Chagas (Sala 02)</span>",
-                    ter: "Arte 2 (2º Ano) / Língua Portuguesa 3 (3º)<span class='professor'>Mayara Anunciação (Sala 01) / Luana Alves (Sala 02)</span>",
-                    qua: "Programação de Jogos II (2º) / História 3 (3º)<span class='professor'>De Paula (Laboratório 1) / Carlos Eduardo (Sala 02)</span>",
-                    qui: "Proj. Desenv. Jogos I (2º) / Matemática 3 (3º)<span class='professor'>Artur (Laboratório 1) / Ronald (Sala 02)</span>",
-                    sex: "Modelagem 3D (2º Ano) / Química 3 (3º Ano)<span class='professor'>Artur (Laboratório 1) / Meirinalva (Sala 02)</span>"
-                }
-            ],
-            tarde: [
-                {
-                    hora: "14:00 - 14:50",
-                    seg: "História 2 (TJD 2º Ano)<span class='professor'>Fábia Holanda (Sala 09)</span>",
-                    ter: "-",
-                    qua: "Educação Física 2 (TJD 3º Ano)<span class='professor'>Natália (Sala 09)</span>",
-                    qui: "-",
-                    sex: "-"
-                },
-                {
-                    hora: "14:50 - 15:40",
-                    seg: "História 2 (TJD 2º Ano)<span class='professor'>Fábia Holanda (Sala 09)</span>",
-                    ter: "-",
-                    qua: "Educação Física 2 (TJD 3º Ano)<span class='professor'>Natália (Sala 09)</span>",
-                    qui: "-",
-                    sex: "-"
-                },
-                {
-                    hora: "16:00 - 16:50",
-                    seg: "Educação Física 2 (TJD 2º Ano)<span class='professor'>Natália (Sala 09)</span>",
-                    ter: "-", qua: "-", qui: "-", sex: "-"
-                },
-                {
-                    hora: "16:50 - 17:40",
-                    seg: "Educação Física 2 (TJD 2º Ano)<span class='professor'>Natália (Sala 09)</span>",
-                    ter: "-", qua: "-", qui: "-", sex: "-"
-                }
-            ],
-            noite: []
+        "1": {
+            atual: { manha: [], tarde: [], noite: [] },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
         },
-        proximo: { manha: [], tarde: [], noite: [] },
-        "2026.1": { manha: [], tarde: [], noite: [] }
+        "2": {
+            atual: {
+                manha: [
+                    {
+                        hora: "07:10 - 08:00",
+                        seg: "Física 2<span class='professor'>Flávio (Sala 01)</span>",
+                        ter: "Matemática 2<span class='professor'>Glauco (Sala 01)</span>",
+                        qua: "Desenv. Personagens, Narrativas e Sonorização<span class='professor'>Alexsandra Lins (Sala 01)</span>",
+                        qui: "Língua Portuguesa 2<span class='professor'>Luana Alves (Sala 01)</span>",
+                        sex: "Língua Inglesa 2<span class='professor'>Carvalho Jr (Sala 01)</span>"
+                    },
+                    {
+                        hora: "08:00 - 08:50",
+                        seg: "Física 2<span class='professor'>Flávio (Sala 01)</span>",
+                        ter: "Matemática 2<span class='professor'>Glauco (Sala 01)</span>",
+                        qua: "Desenv. Personagens, Narrativas e Sonorização<span class='professor'>Alexsandra Lins (Sala 01)</span>",
+                        qui: "Língua Portuguesa 2<span class='professor'>Luana Alves (Sala 01)</span>",
+                        sex: "Língua Inglesa 2<span class='professor'>Carvalho Jr (Sala 01)</span>"
+                    },
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "Biologia 2<span class='professor'>Weline (Sala 01)</span>",
+                        ter: "Geografia 2<span class='professor'>A definir (Sala 01)</span>",
+                        qua: "-",
+                        qui: "Língua Portuguesa 2<span class='professor'>Luana Alves (Sala 01)</span>",
+                        sex: "Geografia 2<span class='professor'>Sala 01</span>"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "Biologia 2<span class='professor'>Weline (Sala 01)</span>",
+                        ter: "Geografia 2<span class='professor'>A definir (Sala 01)</span>",
+                        qua: "Programação de Jogos II<span class='professor'>De Paula (Laboratório 1)</span>",
+                        qui: "Projeto de Desenv. de Jogos I<span class='professor'>Artur (Laboratório 1)</span>",
+                        sex: "Geografia 2<span class='professor'>Sala 01</span>"
+                    },
+                    {
+                        hora: "10:50 - 11:40",
+                        seg: "Química 2<span class='professor'>Aparecida (Sala 01)</span>",
+                        ter: "Arte 2<span class='professor'>Mayara Anunciação (Sala 01)</span>",
+                        qua: "Programação de Jogos II<span class='professor'>De Paula (Laboratório 1)</span>",
+                        qui: "Projeto de Desenv. de Jogos I<span class='professor'>Artur (Laboratório 1)</span>",
+                        sex: "Modelagem 3D<span class='professor'>Artur (Laboratório 1)</span>"
+                    },
+                    {
+                        hora: "11:40 - 12:30",
+                        seg: "Química 2<span class='professor'>Aparecida (Sala 01)</span>",
+                        ter: "Arte 2<span class='professor'>Mayara Anunciação (Sala 01)</span>",
+                        qua: "Programação de Jogos II<span class='professor'>De Paula (Laboratório 1)</span>",
+                        qui: "Projeto de Desenv. de Jogos I<span class='professor'>Artur (Laboratório 1)</span>",
+                        sex: "Modelagem 3D<span class='professor'>Artur (Laboratório 1)</span>"
+                    }
+                ],
+                tarde: [
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "História 2<span class='professor'>Fábia Holanda (Sala 09)</span>",
+                        ter: "-", qua: "-", qui: "-", sex: "-"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "História 2<span class='professor'>Fábia Holanda (Sala 09)</span>",
+                        ter: "-", qua: "-", qui: "-", sex: "-"
+                    },
+                    {
+                        hora: "16:00 - 16:50",
+                        seg: "Educação Física 2<span class='professor'>Natália (Sala 09)</span>",
+                        ter: "-", qua: "-", qui: "-", sex: "-"
+                    },
+                    {
+                        hora: "16:50 - 17:40",
+                        seg: "Educação Física 2<span class='professor'>Natália (Sala 09)</span>",
+                        ter: "-", qua: "-", qui: "-", sex: "-"
+                    }
+                ],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
+        },
+        "3": {
+            atual: {
+                manha: [
+                    {
+                        hora: "07:10 - 08:00",
+                        seg: "Empreendedorismo<span class='professor'>Karina (Sala 02)</span>",
+                        ter: "Análise e Projeto de Jogos<span class='professor'>De Paula (Laboratório 1)</span>",
+                        qua: "-",
+                        qui: "Projeto de Desenv. de Jogos II<span class='professor'>Artur (Laboratório 1)</span>",
+                        sex: "Filosofia 1<span class='professor'>Gláucio (Sala 02)</span>"
+                    },
+                    {
+                        hora: "08:00 - 08:50",
+                        seg: "Empreendedorismo<span class='professor'>Karina (Sala 02)</span>",
+                        ter: "Análise e Projeto de Jogos<span class='professor'>De Paula (Laboratório 1)</span>",
+                        qua: "-",
+                        qui: "Projeto de Desenv. de Jogos II<span class='professor'>Artur (Laboratório 1)</span>",
+                        sex: "Filosofia 1<span class='professor'>Gláucio (Sala 02)</span>"
+                    },
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "Biologia 3<span class='professor'>Jane Lindoso (Sala 02)</span>",
+                        ter: "Análise e Projeto de Jogos<span class='professor'>De Paula (Laboratório 1)</span>",
+                        qua: "Espanhol<span class='professor'>Suzany (Sala 02)</span>",
+                        qui: "Projeto de Desenv. de Jogos II<span class='professor'>Artur (Laboratório 1)</span>",
+                        sex: "Tópicos Avançados em Jogos<span class='professor'>Artur (Laboratório 1)</span>"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "Biologia 3<span class='professor'>Jane Lindoso (Sala 02)</span>",
+                        ter: "Língua Portuguesa 3<span class='professor'>Luana Alves (Sala 02)</span>",
+                        qua: "Espanhol<span class='professor'>Suzany (Sala 02)</span>",
+                        qui: "Matemática 3<span class='professor'>Ronald (Sala 02)</span>",
+                        sex: "Tópicos Avançados em Jogos<span class='professor'>Artur (Laboratório 1)</span>"
+                    },
+                    {
+                        hora: "10:50 - 11:40",
+                        seg: "Física 3<span class='professor'>Chagas (Sala 02)</span>",
+                        ter: "Língua Portuguesa 3<span class='professor'>Luana Alves (Sala 02)</span>",
+                        qua: "História 3<span class='professor'>Carlos Eduardo (Sala 02)</span>",
+                        qui: "Matemática 3<span class='professor'>Ronald (Sala 02)</span>",
+                        sex: "Química 3<span class='professor'>Meirinalva (Sala 02)</span>"
+                    },
+                    {
+                        hora: "11:40 - 12:30",
+                        seg: "Física 3<span class='professor'>Chagas (Sala 02)</span>",
+                        ter: "Língua Portuguesa 3<span class='professor'>Luana Alves (Sala 02)</span>",
+                        qua: "História 3<span class='professor'>Carlos Eduardo (Sala 02)</span>",
+                        qui: "Matemática 3<span class='professor'>Ronald (Sala 02)</span>",
+                        sex: "Química 3<span class='professor'>Meirinalva (Sala 02)</span>"
+                    }
+                ],
+                tarde: [
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "-",
+                        ter: "-",
+                        qua: "Educação Física 2<span class='professor'>Natália (Sala 09)</span>",
+                        qui: "-",
+                        sex: "-"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "-",
+                        ter: "-",
+                        qua: "Educação Física 2<span class='professor'>Natália (Sala 09)</span>",
+                        qui: "-",
+                        sex: "-"
+                    }
+                ],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
+        }
     },
 
     eletro: {
-        atual: {
-            manha: [
-                {
-                    hora: "07:10 - 08:00",
-                    seg: "Matemática 1 (1º) / Microcontroladores (3º)<span class='professor'>Ronald (Sala 06) / Marcos (Laboratório 1)</span>",
-                    ter: "Desenho Téc. Comp. (1º) / Eletrônica Potência (3º)<span class='professor'>A definir (Lab. 2) / Marcos (Sala 03)</span>",
-                    qua: "Geografia 1 (1º) / Espanhol (3º)<span class='professor'>Reginaldo (Sala 06) / Suzany (Sala 03)</span>",
-                    qui: "Física 1 (1º) / Empreendedorismo (3º)<span class='professor'>Flávio (Sala 06) / Samuel Barroso (Sala 03)</span>",
-                    sex: "Química 1 (1º) / Língua Portuguesa 3 (3º)<span class='professor'>Debora Macedo (Sala 06) / Luana Alves (Sala 03)</span>"
-                },
-                {
-                    hora: "08:00 - 08:50",
-                    seg: "Matemática 1 (1º) / Microcontroladores (3º)<span class='professor'>Ronald (Sala 06) / Marcos (Laboratório 1)</span>",
-                    ter: "Desenho Téc. Comp. (1º) / Eletrônica Potência (3º)<span class='professor'>A definir (Lab. 2) / Marcos (Sala 03)</span>",
-                    qua: "Geografia 1 (1º) / Espanhol (3º)<span class='professor'>Reginaldo (Sala 06) / Suzany (Sala 03)</span>",
-                    qui: "Física 1 (1º) / Empreendedorismo (3º)<span class='professor'>Flávio (Sala 06) / Samuel Barroso (Sala 03)</span>",
-                    sex: "Química 1 (1º) / Língua Portuguesa 3 (3º)<span class='professor'>Debora Macedo (Sala 06) / Luana Alves (Sala 03)</span>"
-                },
-                {
-                    hora: "08:50 - 09:40",
-                    seg: "Matemática 1 (1º) / Segurança Inst. Elétricas (3º)<span class='professor'>Ronald (Sala 06) / Arimatéia (Sala 03)</span>",
-                    ter: "Biologia 1 (1º) / Física 3 (3º)<span class='professor'>Jane Lindoso (Sala 06) / Jhose Costa (Sala 03)</span>",
-                    qua: "Arte 1 (1º) / História 3 (3º)<span class='professor'>Mayara (Sala 06) / Carlos Eduardo (Sala 03)</span>",
-                    qui: "Eletrônica Digital (1º) / Geografia 3 (3º)<span class='professor'>Letícia (Lab. 2) / Flávya (Sala 03)</span>",
-                    sex: "História 1 (1º) / Língua Portuguesa 3 (3º)<span class='professor'>Aretusa (Sala 06) / Luana Alves (Sala 03)</span>"
-                },
-                {
-                    hora: "10:00 - 10:50",
-                    seg: "Língua Portuguesa 1 (1º) / Seg. Inst. Elétricas (3º)<span class='professor'>Dulce Borges (Sala 06) / Arimatéia (Sala 03)</span>",
-                    ter: "Biologia 1 (1º) / Física 3 (3º)<span class='professor'>Jane Lindoso (Sala 06) / Jhose Costa (Sala 03)</span>",
-                    qua: "Arte 1 (1º) / História 3 (3º)<span class='professor'>Mayara (Sala 06) / Carlos Eduardo (Sala 03)</span>",
-                    qui: "Eletrônica Digital (1º) / Geografia 3 (3º)<span class='professor'>Letícia (Lab. 2) / Flávya (Sala 03)</span>",
-                    sex: "História 1 (1º) / Matemática 3 (3º)<span class='professor'>Aretusa (Sala 06) / Ronald (Sala 03)</span>"
-                },
-                {
-                    hora: "10:50 - 11:40",
-                    seg: "Língua Portuguesa 1 (1º) / Química 3 (3º)<span class='professor'>Dulce Borges (Sala 06) / Meirinalva (Sala 03)</span>",
-                    ter: "Educação Física 1 (1º) / Biologia 3 (3º)<span class='professor'>Wellyza (Sala 06) / Edalton (Sala 03)</span>",
-                    qua: "Informática Básica (1º) / Ed. Física 2 (3º)<span class='professor'>Gerson (Lab. 2) / João Batista (Sala 03)</span>",
-                    qui: "Sociologia 1 (1º) / Controle e Automação (3º)<span class='professor'>Dayana (Sala 06) / Letícia (Laboratório 2)</span>",
-                    sex: "Espanhol (1º) / Matemática 3 (3º)<span class='professor'>Keylla Lima (Sala 06) / Ronald (Sala 03)</span>"
-                },
-                {
-                    hora: "11:40 - 12:30",
-                    seg: "Língua Portuguesa 1 (1º) / Química 3 (3º)<span class='professor'>Dulce Borges (Sala 06) / Meirinalva (Sala 03)</span>",
-                    ter: "Educação Física 1 (1º) / Biologia 3 (3º)<span class='professor'>Wellyza (Sala 06) / Edalton (Sala 03)</span>",
-                    qua: "Informática Básica (1º) / Ed. Física 2 (3º)<span class='professor'>Gerson (Lab. 2) / João Batista (Sala 03)</span>",
-                    qui: "Sociologia 1 (1º) / Controle e Automação (3º)<span class='professor'>Dayana (Sala 06) / Letícia (Laboratório 2)</span>",
-                    sex: "Espanhol (1º) / Matemática 3 (3º)<span class='professor'>Keylla Lima (Sala 06) / Ronald (Sala 03)</span>"
-                }
-            ],
-            tarde: [
-                {
-                    hora: "13:10 - 14:00",
-                    seg: "Eletrônica I<span class='professor'>Marcos (Sala 08)</span>",
-                    ter: "Química II<span class='professor'>Debora Macedo (Sala 08)</span>",
-                    qua: "Sociologia 2<span class='professor'>Alcione (Sala 08)</span>",
-                    qui: "Matemática II<span class='professor'>Glauco (Sala 08)</span>",
-                    sex: "Instalações Elétricas<span class='professor'>Torreão (Sala 08)</span>"
-                },
-                {
-                    hora: "14:00 - 14:50",
-                    seg: "Eletrônica I<span class='professor'>Marcos (Sala 08)</span>",
-                    ter: "Química II<span class='professor'>Debora Macedo (Sala 08)</span>",
-                    qua: "Sociologia 2<span class='professor'>Alcione (Sala 08)</span>",
-                    qui: "Matemática II<span class='professor'>Glauco (Sala 08)</span>",
-                    sex: "Instalações Elétricas<span class='professor'>Torreão (Sala 08)</span>"
-                },
-                {
-                    hora: "14:50 - 15:40",
-                    seg: "Língua Estrangeira / Inglês<span class='professor'>Neuma Cunha (Sala 08)</span>",
-                    ter: "Biologia II<span class='professor'>Évila (Sala 08)</span>",
-                    qua: "Desenho Técnico<span class='professor'>Professor Substituto (Laboratório 1)</span>",
-                    qui: "Matemática II<span class='professor'>Glauco (Sala 08)</span>",
-                    sex: "Instalações Elétricas<span class='professor'>Torreão (Sala 08)</span>"
-                },
-                {
-                    hora: "16:00 - 16:50",
-                    seg: "Língua Estrangeira / Inglês<span class='professor'>Neuma Cunha (Sala 08)</span>",
-                    ter: "Biologia II<span class='professor'>Évila (Sala 08)</span>",
-                    qua: "Desenho Técnico<span class='professor'>Professor Substituto (Laboratório 1)</span>",
-                    qui: "Geografia II<span class='professor'>Flavya (Sala 08)</span>",
-                    sex: "Análise de Circuitos<span class='professor'>Letícia (Sala 08)</span>"
-                },
-                {
-                    hora: "16:50 - 17:40",
-                    seg: "Física II<span class='professor'>Luzyanne (Sala 08)</span>",
-                    ter: "Artes 2<span class='professor'>Meiriluce (Sala 08)</span>",
-                    qua: "Prática Profissional 1<span class='professor'>Torreão (Sala 08)</span>",
-                    qui: "Geografia II<span class='professor'>Flavya (Sala 08)</span>",
-                    sex: "Análise de Circuitos<span class='professor'>Letícia (Sala 08)</span>"
-                },
-                {
-                    hora: "17:40 - 18:30",
-                    seg: "Física II<span class='professor'>Luzyanne (Sala 08)</span>",
-                    ter: "Artes 2<span class='professor'>Meiriluce (Sala 08)</span>",
-                    qua: "Prática Profissional 1<span class='professor'>Torreão (Sala 08)</span>",
-                    qui: "-",
-                    sex: "Análise de Circuitos<span class='professor'>Letícia (Sala 08)</span>"
-                }
-            ],
-            noite: []
+        "1": {
+            atual: {
+                manha: [
+                    {
+                        hora: "07:10 - 08:00",
+                        seg: "Matemática 1<span class='professor'>Ronald (Sala 06)</span>",
+                        ter: "Desenho Técnico Computadorizado<span class='professor'>A definir (Laboratório 2)</span>",
+                        qua: "Geografia 1<span class='professor'>Reginaldo (Sala 06)</span>",
+                        qui: "Física 1<span class='professor'>Flávio (Sala 06)</span>",
+                        sex: "Química 1<span class='professor'>Debora Macedo (Sala 06)</span>"
+                    },
+                    {
+                        hora: "08:00 - 08:50",
+                        seg: "Matemática 1<span class='professor'>Ronald (Sala 06)</span>",
+                        ter: "Desenho Técnico Computadorizado<span class='professor'>A definir (Laboratório 2)</span>",
+                        qua: "Geografia 1<span class='professor'>Reginaldo (Sala 06)</span>",
+                        qui: "Física 1<span class='professor'>Flávio (Sala 06)</span>",
+                        sex: "Química 1<span class='professor'>Debora Macedo (Sala 06)</span>"
+                    },
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "Matemática 1<span class='professor'>Ronald (Sala 06)</span>",
+                        ter: "Biologia 1<span class='professor'>Jane Lindoso (Sala 06)</span>",
+                        qua: "Arte 1<span class='professor'>Mayara Anunciação (Sala 06)</span>",
+                        qui: "Eletrônica Digital<span class='professor'>Letícia (Laboratório 2)</span>",
+                        sex: "História 1<span class='professor'>Aretusa (Sala 06)</span>"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "Língua Portuguesa 1<span class='professor'>Dulce Borges (Sala 06)</span>",
+                        ter: "Biologia 1<span class='professor'>Jane Lindoso (Sala 06)</span>",
+                        qua: "Arte 1<span class='professor'>Mayara Anunciação (Sala 06)</span>",
+                        qui: "Eletrônica Digital<span class='professor'>Letícia (Laboratório 2)</span>",
+                        sex: "História 1<span class='professor'>Aretusa (Sala 06)</span>"
+                    },
+                    {
+                        hora: "10:50 - 11:40",
+                        seg: "Língua Portuguesa 1<span class='professor'>Dulce Borges (Sala 06)</span>",
+                        ter: "Educação Física 1<span class='professor'>Wellyza (Sala 06)</span>",
+                        qua: "Informática Básica<span class='professor'>Gerson (Laboratório 2)</span>",
+                        qui: "Sociologia 1<span class='professor'>Dayana (Sala 06)</span>",
+                        sex: "Espanhol<span class='professor'>Keylla Lima (Sala 06)</span>"
+                    },
+                    {
+                        hora: "11:40 - 12:30",
+                        seg: "Língua Portuguesa 1<span class='professor'>Dulce Borges (Sala 06)</span>",
+                        ter: "Educação Física 1<span class='professor'>Wellyza (Sala 06)</span>",
+                        qua: "Informática Básica<span class='professor'>Gerson (Laboratório 2)</span>",
+                        qui: "Sociologia 1<span class='professor'>Dayana (Sala 06)</span>",
+                        sex: "Espanhol<span class='professor'>Keylla Lima (Sala 06)</span>"
+                    }
+                ],
+                tarde: [],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
         },
-        proximo: { manha: [], tarde: [], noite: [] },
-        "2026.1": { manha: [], tarde: [], noite: [] }
+        "2": {
+            atual: {
+                manha: [],
+                tarde: [
+                    {
+                        hora: "13:10 - 14:00",
+                        seg: "Eletrônica I<span class='professor'>Marcos (Sala 08)</span>",
+                        ter: "Química II<span class='professor'>Debora Macedo (Sala 08)</span>",
+                        qua: "Sociologia 2<span class='professor'>Alcione (Sala 08)</span>",
+                        qui: "Matemática II<span class='professor'>Glauco (Sala 08)</span>",
+                        sex: "Instalações Elétricas<span class='professor'>Torreão (Sala 08)</span>"
+                    },
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "Eletrônica I<span class='professor'>Marcos (Sala 08)</span>",
+                        ter: "Química II<span class='professor'>Debora Macedo (Sala 08)</span>",
+                        qua: "Sociologia 2<span class='professor'>Alcione (Sala 08)</span>",
+                        qui: "Matemática II<span class='professor'>Glauco (Sala 08)</span>",
+                        sex: "Instalações Elétricas<span class='professor'>Torreão (Sala 08)</span>"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "Língua Estrangeira / Inglês<span class='professor'>Neuma Cunha (Sala 08)</span>",
+                        ter: "Biologia II<span class='professor'>Évila (Sala 08)</span>",
+                        qua: "Desenho Técnico<span class='professor'>Professor Substituto (Laboratório 1)</span>",
+                        qui: "Matemática II<span class='professor'>Glauco (Sala 08)</span>",
+                        sex: "Instalações Elétricas<span class='professor'>Torreão (Sala 08)</span>"
+                    },
+                    {
+                        hora: "16:00 - 16:50",
+                        seg: "Língua Estrangeira / Inglês<span class='professor'>Neuma Cunha (Sala 08)</span>",
+                        ter: "Biologia II<span class='professor'>Évila (Sala 08)</span>",
+                        qua: "Desenho Técnico<span class='professor'>Professor Substituto (Laboratório 1)</span>",
+                        qui: "Geografia II<span class='professor'>Flavya (Sala 08)</span>",
+                        sex: "Análise de Circuitos<span class='professor'>Letícia (Sala 08)</span>"
+                    },
+                    {
+                        hora: "16:50 - 17:40",
+                        seg: "Física II<span class='professor'>Luzyanne (Sala 08)</span>",
+                        ter: "Artes 2<span class='professor'>Meiriluce Portela (Sala 08)</span>",
+                        qua: "Prática Profissional 1<span class='professor'>Torreão (Sala 08)</span>",
+                        qui: "Geografia II<span class='professor'>Flavya (Sala 08)</span>",
+                        sex: "Análise de Circuitos<span class='professor'>Letícia (Sala 08)</span>"
+                    },
+                    {
+                        hora: "17:40 - 18:30",
+                        seg: "Física II<span class='professor'>Luzyanne (Sala 08)</span>",
+                        ter: "Artes 2<span class='professor'>Meiriluce Portela (Sala 08)</span>",
+                        qua: "Prática Profissional 1<span class='professor'>Torreão (Sala 08)</span>",
+                        qui: "-",
+                        sex: "Análise de Circuitos<span class='professor'>Letícia (Sala 08)</span>"
+                    }
+                ],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
+        },
+        "3": {
+            atual: {
+                manha: [
+                    {
+                        hora: "07:10 - 08:00",
+                        seg: "Microcontroladores<span class='professor'>Marcos (Laboratório 1)</span>",
+                        ter: "Eletrônica de Potência<span class='professor'>Marcos (Sala 03)</span>",
+                        qua: "Espanhol<span class='professor'>Suzany (Sala 03)</span>",
+                        qui: "Empreendedorismo<span class='professor'>Samuel Barroso (Sala 03)</span>",
+                        sex: "Língua Portuguesa 3<span class='professor'>Luana Alves (Sala 03)</span>"
+                    },
+                    {
+                        hora: "08:00 - 08:50",
+                        seg: "Microcontroladores<span class='professor'>Marcos (Laboratório 1)</span>",
+                        ter: "Eletrônica de Potência<span class='professor'>Marcos (Sala 03)</span>",
+                        qua: "Espanhol<span class='professor'>Suzany (Sala 03)</span>",
+                        qui: "Empreendedorismo<span class='professor'>Samuel Barroso (Sala 03)</span>",
+                        sex: "Língua Portuguesa 3<span class='professor'>Luana Alves (Sala 03)</span>"
+                    },
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "Segurança em Instalações Elétricas<span class='professor'>Arimatéia (Sala 03)</span>",
+                        ter: "Física 3<span class='professor'>Jhose Costa (Sala 03)</span>",
+                        qua: "História 3<span class='professor'>Carlos Eduardo (Sala 03)</span>",
+                        qui: "Geografia 3<span class='professor'>Flávya (Sala 03)</span>",
+                        sex: "Língua Portuguesa 3<span class='professor'>Luana Alves (Sala 03)</span>"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "Segurança em Instalações Elétricas<span class='professor'>Arimatéia (Sala 03)</span>",
+                        ter: "Física 3<span class='professor'>Jhose Costa (Sala 03)</span>",
+                        qua: "História 3<span class='professor'>Carlos Eduardo (Sala 03)</span>",
+                        qui: "Geografia 3<span class='professor'>Flávya (Sala 03)</span>",
+                        sex: "Matemática 3<span class='professor'>Ronald (Sala 03)</span>"
+                    },
+                    {
+                        hora: "10:50 - 11:40",
+                        seg: "Química 3<span class='professor'>Meirinalva (Sala 03)</span>",
+                        ter: "Biologia 3<span class='professor'>Edalton (Sala 03)</span>",
+                        qua: "Educação Física 2<span class='professor'>João Batista (Sala 03)</span>",
+                        qui: "Controle e Automação<span class='professor'>Letícia (Laboratório 2)</span>",
+                        sex: "Matemática 3<span class='professor'>Ronald (Sala 03)</span>"
+                    },
+                    {
+                        hora: "11:40 - 12:30",
+                        seg: "Química 3<span class='professor'>Meirinalva (Sala 03)</span>",
+                        ter: "Biologia 3<span class='professor'>Edalton (Sala 03)</span>",
+                        qua: "Educação Física 2<span class='professor'>João Batista (Sala 03)</span>",
+                        qui: "Controle e Automação<span class='professor'>Letícia (Laboratório 2)</span>",
+                        sex: "Matemática 3<span class='professor'>Ronald (Sala 03)</span>"
+                    }
+                ],
+                tarde: [],
+                noite: []
+            },
+            proximo: { manha: [], tarde: [], noite: [] },
+            "2026.1": { manha: [], tarde: [], noite: [] }
+        }
     }
 };
 
@@ -542,8 +825,15 @@ if (dadosSalvos) {
 }
 
 // =========================================================================
-// 4. RENDERIZAÇÃO DA TABELA DE HORÁRIOS
+// 4. RENDERIZAÇÃO DA TABELA DE HORÁRIOS (POR CURSO, ANO, SEMESTRE E TURNO)
 // =========================================================================
+const turnoPadraoPorCursoAno = {
+    informatica: { "1": "manha", "2": "tarde", "3": "tarde" },
+    adm:         { "1": "tarde", "2": "manha", "3": "tarde" },
+    jogos:       { "1": "manha", "2": "manha", "3": "manha" },
+    eletro:      { "1": "manha", "2": "tarde", "3": "manha" }
+};
+
 function ajustarTurnosDisponiveis(curso) {
     const filtroTurno = document.getElementById('filtroTurno');
     if (!filtroTurno) return;
@@ -560,7 +850,41 @@ function ajustarTurnosDisponiveis(curso) {
     }
 }
 
-function carregarTabelaHorarios(curso, semestre, turno) {
+function aplicarTurnoAutomatico() {
+    const filtroCurso = document.getElementById('filtroCurso');
+    const filtroAno = document.getElementById('filtroAno');
+    const filtroTurno = document.getElementById('filtroTurno');
+
+    if (!filtroCurso || !filtroAno || !filtroTurno) return;
+
+    const curso = filtroCurso.value;
+    const ano = filtroAno.value;
+
+    ajustarTurnosDisponiveis(curso);
+
+    const turnoSugerido = turnoPadraoPorCursoAno[curso]?.[ano];
+    if (turnoSugerido) {
+        filtroTurno.value = turnoSugerido;
+    }
+}
+
+function obterLinhasPorAno(dadosBanco, curso, ano, semestre, turno) {
+    // Estrutura nova hierárquica: bancoHorarios[curso][ano][semestre][turno]
+    const dadosAnoSemestre = dadosBanco[curso]?.[ano]?.[semestre];
+    if (dadosAnoSemestre) {
+        return Array.isArray(dadosAnoSemestre) ? dadosAnoSemestre : (dadosAnoSemestre[turno] || []);
+    }
+
+    // Fallback de compatibilidade para bases legadas sem subdivisão por ano
+    if (ano === "1" && dadosBanco[curso]?.[semestre]) {
+        const dadosLegado = dadosBanco[curso][semestre];
+        return Array.isArray(dadosLegado) ? dadosLegado : (dadosLegado[turno] || []);
+    }
+
+    return [];
+}
+
+function carregarTabelaHorarios(curso, ano, semestre, turno) {
     ajustarTurnosDisponiveis(curso);
     const turnoEfetivo = document.getElementById('filtroTurno')?.value || turno;
 
@@ -581,7 +905,7 @@ function carregarTabelaHorarios(curso, semestre, turno) {
     const nomesTurnos = { manha: "Matutino", tarde: "Vespertino", noite: "Noturno" };
 
     if (tituloGrade) {
-        tituloGrade.textContent = `Horários e Disciplinas: ${nomesCursos[curso] || curso} — ${nomesSemestres[semestre] || semestre} (${nomesTurnos[turnoEfetivo] || turnoEfetivo})`;
+        tituloGrade.textContent = `Horários e Disciplinas: ${nomesCursos[curso] || curso} — ${ano}º Ano — ${nomesSemestres[semestre] || semestre} (${nomesTurnos[turnoEfetivo] || turnoEfetivo})`;
     }
 
     if (!corpoTabela) return;
@@ -589,8 +913,9 @@ function carregarTabelaHorarios(curso, semestre, turno) {
     corpoTabela.style.opacity = '0';
     corpoTabela.innerHTML = "";
 
-    const dadosSemestre = bancoHorarios[curso]?.[semestre];
-    const linhas = Array.isArray(dadosSemestre) ? dadosSemestre : dadosSemestre?.[turnoEfetivo];
+    // Recarrega sempre do localStorage caso o Servidor tenha acabado de editar
+    const dadosAtuais = JSON.parse(localStorage.getItem('bancoHorarios') || 'null') || bancoHorarios;
+    const linhas = obterLinhasPorAno(dadosAtuais, curso, ano, semestre, turnoEfetivo);
 
     if (Array.isArray(linhas) && linhas.length > 0) {
         linhas.forEach((linha, idx) => {
@@ -600,7 +925,7 @@ function carregarTabelaHorarios(curso, semestre, turno) {
             corpoTabela.appendChild(tr);
         });
     } else {
-        corpoTabela.innerHTML = `<tr><td colspan="6" style="color: #666; padding: 22px;">Este curso não possui turmas regulares cadastradas neste turno/período em 2026.2.</td></tr>`;
+        corpoTabela.innerHTML = `<tr><td colspan="6" style="color: #666; padding: 22px;">O ${ano}º Ano deste curso não possui turmas regulares cadastradas neste turno/período em 2026.2.</td></tr>`;
     }
 
     requestAnimationFrame(() => {
@@ -611,11 +936,13 @@ function carregarTabelaHorarios(curso, semestre, turno) {
 
 function atualizarVisualizacao() {
     const filtroCurso = document.getElementById('filtroCurso');
+    const filtroAno = document.getElementById('filtroAno');
     const filtroSemestre = document.getElementById('filtroSemestre');
     const filtroTurno = document.getElementById('filtroTurno');
 
     if (filtroCurso && filtroSemestre && filtroTurno) {
-        carregarTabelaHorarios(filtroCurso.value, filtroSemestre.value, filtroTurno.value);
+        const anoSelecionado = filtroAno ? filtroAno.value : "1";
+        carregarTabelaHorarios(filtroCurso.value, anoSelecionado, filtroSemestre.value, filtroTurno.value);
     }
 }
 
@@ -636,10 +963,18 @@ function concluirLogin(matricula, perfil, nome = '') {
 
 document.addEventListener("DOMContentLoaded", () => {
     const fCurso = document.getElementById('filtroCurso');
+    const fAno = document.getElementById('filtroAno');
     const fSemestre = document.getElementById('filtroSemestre');
     const fTurno = document.getElementById('filtroTurno');
 
-    if (fCurso) fCurso.addEventListener('change', atualizarVisualizacao);
+    if (fCurso) fCurso.addEventListener('change', () => {
+        aplicarTurnoAutomatico();
+        atualizarVisualizacao();
+    });
+    if (fAno) fAno.addEventListener('change', () => {
+        aplicarTurnoAutomatico();
+        atualizarVisualizacao();
+    });
     if (fSemestre) fSemestre.addEventListener('change', atualizarVisualizacao);
     if (fTurno) fTurno.addEventListener('change', atualizarVisualizacao);
 
@@ -725,6 +1060,7 @@ function ativarDashboardTela(matricula, perfil) {
         }
     }
 
+    aplicarTurnoAutomatico();
     atualizarVisualizacao();
 }
 

@@ -42,7 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
         selectDocente.disabled = true;
         carregarHorariosDoProfessor(nomeProfessorLogado);
     } else if (professoresCadastrados.length > 0) {
-        selectDocente.value = "Luiz Carlos Costa Fonseca";
+        // Seleciona o primeiro professor válido caso o servidor abra o painel para consulta
+        const padrao = professoresCadastrados.find(p => p.nome === "Tâmara") || professoresCadastrados[0];
+        selectDocente.value = padrao.nome;
         carregarHorariosDoProfessor(selectDocente.value);
     }
 
@@ -68,7 +70,7 @@ function carregarHorariosDoProfessor(nomeProfessor) {
     const bancoHorarios = JSON.parse(localStorage.getItem('bancoHorarios') || '{}');
     const mapaPorHora = {};
 
-    function processarLinhas(linhas, curso) {
+    function processarLinhas(linhas, curso, ano = "") {
         linhas.forEach(linha => {
             if (!mapaPorHora[linha.hora]) {
                 mapaPorHora[linha.hora] = { hora: linha.hora, seg: "-", ter: "-", qua: "-", qui: "-", sex: "-" };
@@ -82,43 +84,68 @@ function carregarHorariosDoProfessor(nomeProfessor) {
                     const detalheProf = divTemporaria.querySelector('.professor')?.textContent || '';
                     const salaMatch = detalheProf.match(/\(([^)]+)\)/);
                     const salaTexto = salaMatch ? ` • ${salaMatch[1]}` : '';
-                    return `<strong>${materiaNome}</strong><br><small style="color:#28a745">${curso.toUpperCase()}${salaTexto}</small>`;
+                    const anoTexto = ano ? ` • ${ano}º Ano` : '';
+                    const novaEntrada = `<strong>${materiaNome}</strong><br><small style="color:#28a745">${curso.toUpperCase()}${anoTexto}${salaTexto}</small>`;
+                    return novaEntrada;
                 }
                 return null;
             }
 
-            const segAula = filtrarDia(linha.seg);
-            const terAula = filtrarDia(linha.ter);
-            const quaAula = filtrarDia(linha.qua);
-            const quiAula = filtrarDia(linha.qui);
-            const sexAula = filtrarDia(linha.sex);
+            function mesclarCelula(atual, nova) {
+                if (!nova) return atual;
+                if (!atual || atual === "-") return nova;
+                if (atual.includes(nova)) return atual;
+                return `${atual}<hr style="margin:4px 0; border:0; border-top:1px dashed #ccc;">${nova}`;
+            }
 
-            if (segAula) mapaPorHora[linha.hora].seg = segAula;
-            if (terAula) mapaPorHora[linha.hora].ter = terAula;
-            if (quaAula) mapaPorHora[linha.hora].qua = quaAula;
-            if (quiAula) mapaPorHora[linha.hora].qui = quiAula;
-            if (sexAula) mapaPorHora[linha.hora].sex = sexAula;
+            mapaPorHora[linha.hora].seg = mesclarCelula(mapaPorHora[linha.hora].seg, filtrarDia(linha.seg));
+            mapaPorHora[linha.hora].ter = mesclarCelula(mapaPorHora[linha.hora].ter, filtrarDia(linha.ter));
+            mapaPorHora[linha.hora].qua = mesclarCelula(mapaPorHora[linha.hora].qua, filtrarDia(linha.qua));
+            mapaPorHora[linha.hora].qui = mesclarCelula(mapaPorHora[linha.hora].qui, filtrarDia(linha.qui));
+            mapaPorHora[linha.hora].sex = mesclarCelula(mapaPorHora[linha.hora].sex, filtrarDia(linha.sex));
         });
     }
 
-    for (let curso in bancoHorarios) {
-        const blocoSemestre = bancoHorarios[curso]["atual"] || Object.values(bancoHorarios[curso])[0];
-        if (!blocoSemestre) continue;
-
+    function percorrerBlocoSemestre(blocoSemestre, curso, ano = "") {
+        if (!blocoSemestre) return;
         if (Array.isArray(blocoSemestre)) {
-            processarLinhas(blocoSemestre, curso);
+            processarLinhas(blocoSemestre, curso, ano);
         } else {
             ['manha', 'tarde', 'noite'].forEach(turno => {
                 if (Array.isArray(blocoSemestre[turno])) {
-                    processarLinhas(blocoSemestre[turno], curso);
+                    processarLinhas(blocoSemestre[turno], curso, ano);
                 }
             });
+        }
+    }
+
+    for (let curso in bancoHorarios) {
+        const dadosCurso = bancoHorarios[curso];
+        if (!dadosCurso) continue;
+
+        // Verifica se a estrutura usa a nova divisão por Ano ("1", "2", "3")
+        const chavesAno = Object.keys(dadosCurso).filter(k => ["1", "2", "3"].includes(k));
+
+        if (chavesAno.length > 0) {
+            chavesAno.forEach(ano => {
+                const blocoSemestre = dadosCurso[ano]?.["atual"] || Object.values(dadosCurso[ano] || {})[0];
+                percorrerBlocoSemestre(blocoSemestre, curso, ano);
+            });
+        } else {
+            // Retrocompatibilidade com estrutura antiga sem divisão por ano
+            const blocoSemestre = dadosCurso["atual"] || Object.values(dadosCurso)[0];
+            percorrerBlocoSemestre(blocoSemestre, curso, "");
         }
     }
 
     const linhasOrdenadas = Object.values(mapaPorHora).sort((a, b) => a.hora.localeCompare(b.hora));
 
     corpoTabela.innerHTML = "";
+    if (linhasOrdenadas.length === 0) {
+        corpoTabela.innerHTML = '<tr><td colspan="6" style="color:#666;padding:20px;">Nenhuma aula alocada para este docente no semestre atual (2026.2).</td></tr>';
+        return;
+    }
+
     linhasOrdenadas.forEach(linha => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
