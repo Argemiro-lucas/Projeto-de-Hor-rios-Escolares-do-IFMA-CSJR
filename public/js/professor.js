@@ -1,11 +1,22 @@
 // professor.js
 
-const sessaoAtual = verificarAcesso('Professor');
-configurarBotaoSair();
+// Permite acesso tanto para Professor quanto para Servidor
+const sessaoAtual = typeof obterSessao === 'function' ? obterSessao() : null;
+if (!sessaoAtual || (sessaoAtual.perfil !== 'Professor' && sessaoAtual.perfil !== 'Servidor')) {
+    alert("Acesso restrito a Professores e Servidores. Faça login pelo sistema.");
+    window.location.href = 'index.html';
+}
 
-document.getElementById('btnImprimirHorario').addEventListener('click', function () {
-    window.print();
-});
+if (typeof configurarBotaoSair === 'function') {
+    configurarBotaoSair();
+}
+
+const btnImprimir = document.getElementById('btnImprimirHorario');
+if (btnImprimir) {
+    btnImprimir.addEventListener('click', function () {
+        window.print();
+    });
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     const sessao = obterSessao();
@@ -13,6 +24,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let nomeProfessorLogado = sessao ? sessao.nome : "";
     const perfil = sessao ? sessao.perfil : "";
     const selectDocente = document.getElementById("filtroDocente");
+
+    // Preenche os dados do usuário na sidebar
+    const elMatricula = document.getElementById("dashMatricula");
+    const elPerfil = document.getElementById("dashPerfil");
+    if (elMatricula) elMatricula.textContent = matriculaLogada;
+    if (elPerfil) elPerfil.textContent = perfil;
 
     carregarMapaSalas();
 
@@ -28,8 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
         selectDocente.appendChild(option);
     });
 
-    // Resolve o nome real pela matrícula caso o cache antigo tenha salvo "Usuário XXXXX"
-    if (matriculaLogada) {
+    if (matriculaLogada && perfil === "Professor") {
         const profPelaMatricula = professoresCadastrados.find(p => p.matricula === matriculaLogada);
         if (profPelaMatricula) {
             nomeProfessorLogado = profPelaMatricula.nome;
@@ -42,7 +58,8 @@ document.addEventListener("DOMContentLoaded", () => {
         selectDocente.disabled = true;
         carregarHorariosDoProfessor(nomeProfessorLogado);
     } else if (professoresCadastrados.length > 0) {
-        // Seleciona o primeiro professor válido caso o servidor abra o painel para consulta
+        // Para Servidor, mantém o seletor livre para consultar qualquer docente
+        selectDocente.disabled = false;
         const padrao = professoresCadastrados.find(p => p.nome === "Tâmara") || professoresCadastrados[0];
         selectDocente.value = padrao.nome;
         carregarHorariosDoProfessor(selectDocente.value);
@@ -85,8 +102,7 @@ function carregarHorariosDoProfessor(nomeProfessor) {
                     const salaMatch = detalheProf.match(/\(([^)]+)\)/);
                     const salaTexto = salaMatch ? ` • ${salaMatch[1]}` : '';
                     const anoTexto = ano ? ` • ${ano}º Ano` : '';
-                    const novaEntrada = `<strong>${materiaNome}</strong><br><small style="color:#28a745">${curso.toUpperCase()}${anoTexto}${salaTexto}</small>`;
-                    return novaEntrada;
+                    return `<strong>${materiaNome}</strong><br><small style="color:#28a745">${curso.toUpperCase()}${anoTexto}${salaTexto}</small>`;
                 }
                 return null;
             }
@@ -123,7 +139,6 @@ function carregarHorariosDoProfessor(nomeProfessor) {
         const dadosCurso = bancoHorarios[curso];
         if (!dadosCurso) continue;
 
-        // Verifica se a estrutura usa a nova divisão por Ano ("1", "2", "3")
         const chavesAno = Object.keys(dadosCurso).filter(k => ["1", "2", "3"].includes(k));
 
         if (chavesAno.length > 0) {
@@ -132,7 +147,6 @@ function carregarHorariosDoProfessor(nomeProfessor) {
                 percorrerBlocoSemestre(blocoSemestre, curso, ano);
             });
         } else {
-            // Retrocompatibilidade com estrutura antiga sem divisão por ano
             const blocoSemestre = dadosCurso["atual"] || Object.values(dadosCurso)[0];
             percorrerBlocoSemestre(blocoSemestre, curso, "");
         }
@@ -179,7 +193,7 @@ function carregarMapaSalas() {
         { sala: "Sala 06", curso: "TEA 1º Ano [M] • EJA Redes 4º Módulo [V]", prof: "Ronald, Dulce Borges, Dayana, Marcelle, Vilson", status: "Em Uso" },
         { sala: "Sala 07", curso: "TIA 2º Ano / TAI 2º Ano • EJA Redes 6º Módulo [V]", prof: "Ronaldo, Ronaldo Junior, Adriana, Chagas, Garcês", status: "Em Uso" },
         { sala: "Sala 08", curso: "TEA 2º Ano [V]", prof: "Deidla Moraes, Marcos, Glauco, Torreão, Letícia, Luzyanne", status: "Em Uso" },
-        { sala: "Sala 09", curso: "Contra-turnos: TEA 1º/2º/3º • TJD 2º/3º • TAI 1º/3º • TIA 1º", prof: "Fábia Holanda, Wellyza, Bruna, Natália, Adriana, Torreão, Marcos", status: "Em Uso" }
+        { sala: "Sala 09", curso: "Contraturnos: TEA 1º/2º/3º • TJD 2º/3º • TAI 1º/2º/3º • TIA 1º/2º", prof: "Fábia Holanda, Wellyza, Bruna, Natália, Adriana, Torreão, Marcos", status: "Em Uso" }
     ];
 
     let mapaHTML = "";

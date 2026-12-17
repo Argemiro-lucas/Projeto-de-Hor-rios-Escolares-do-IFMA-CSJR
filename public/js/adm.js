@@ -95,7 +95,7 @@ function atualizarResumoNumeros() {
 }
 
 // =========================================================================
-// 3. EDIÇÃO E SALVAMENTO DA GRADE HORÁRIA (POR CURSO, ANO, SEMESTRE E TURNO)
+// 3. EDIÇÃO E SALVAMENTO DA GRADE HORÁRIA (INCLUINDO CONTRATURNOS)
 // =========================================================================
 function escaparAtributo(valor) {
     return String(valor || "")
@@ -115,19 +115,43 @@ function obterFiltrosGrade() {
 }
 
 function obterLinhasGrade(bancoHorarios, curso, ano, semestre, turno) {
-    // Estrutura nova: bancoHorarios[curso][ano][semestre][turno]
     const dadosPorAno = bancoHorarios[curso]?.[ano]?.[semestre];
     if (dadosPorAno) {
         return Array.isArray(dadosPorAno) ? dadosPorAno : (dadosPorAno[turno] || []);
     }
 
-    // Fallback de compatibilidade: caso ainda existam dados antigos no 1º ano sem subdivisão por ano
     if (ano === "1" && bancoHorarios[curso]?.[semestre]) {
         const dadosLegado = bancoHorarios[curso][semestre];
         return Array.isArray(dadosLegado) ? dadosLegado : (dadosLegado[turno] || []);
     }
 
     return [];
+}
+
+function gerarModelosVaziosPorTurno(turno) {
+    const horariosPorTurno = {
+        manha: ["07:10 - 08:00", "08:00 - 08:50", "08:50 - 09:40", "10:00 - 10:50", "10:50 - 11:40", "11:40 - 12:30"],
+        tarde: ["13:10 - 14:00", "14:00 - 14:50", "14:50 - 15:40", "16:00 - 16:50", "16:50 - 17:40", "17:40 - 18:30"],
+        noite: ["19:00 - 20:00", "20:00 - 21:00", "21:00 - 22:00"]
+    };
+    return (horariosPorTurno[turno] || horariosPorTurno.manha).map(hora => ({
+        hora, seg: "-", ter: "-", qua: "-", qui: "-", sex: "-"
+    }));
+}
+
+function criarGradeVaziaParaEdicao() {
+    const { curso, ano, semestre, turno } = obterFiltrosGrade();
+    const bancoHorarios = JSON.parse(localStorage.getItem("bancoHorarios") || "{}");
+
+    if (!bancoHorarios[curso]) bancoHorarios[curso] = {};
+    if (!bancoHorarios[curso][ano]) bancoHorarios[curso][ano] = {};
+    if (!bancoHorarios[curso][ano][semestre] || Array.isArray(bancoHorarios[curso][ano][semestre])) {
+        bancoHorarios[curso][ano][semestre] = { manha: [], tarde: [], noite: [] };
+    }
+
+    bancoHorarios[curso][ano][semestre][turno] = gerarModelosVaziosPorTurno(turno);
+    localStorage.setItem("bancoHorarios", JSON.stringify(bancoHorarios));
+    carregarGradeParaEdicao();
 }
 
 function carregarGradeParaEdicao() {
@@ -144,8 +168,9 @@ function carregarGradeParaEdicao() {
     if (!linhas || linhas.length === 0) {
         tbody.innerHTML = `
             <tr>
-                <td colspan="6" style="text-align:center; padding:20px; color:#666;">
-                    Nenhuma grade cadastrada para o ${ano}º Ano deste curso/turno neste período.
+                <td colspan="6" style="text-align:center; padding:22px; color:#666;">
+                    Nenhuma grade ou contraturno cadastrado para o ${ano}º Ano neste turno/período.<br><br>
+                    <button type="button" class="btn-acao-primaria" onclick="criarGradeVaziaParaEdicao()">+ Criar Horário / Contraturno neste Turno</button>
                 </td>
             </tr>`;
         return;
@@ -192,7 +217,7 @@ function salvarGradeEditada() {
     bancoHorarios[curso][ano][semestre][turno] = novasLinhas;
     localStorage.setItem("bancoHorarios", JSON.stringify(bancoHorarios));
 
-    alert(`Alterações salvas com sucesso na grade do ${ano}º Ano!`);
+    alert(`Alterações salvas com sucesso na grade do ${ano}º Ano (${turno})!`);
 }
 
 // =========================================================================
@@ -449,7 +474,6 @@ function exportarTodosHorariosCSV() {
     Object.entries(bancoHorarios).forEach(([curso, nivel1]) => {
         Object.entries(nivel1).forEach(([chave1, conteudo1]) => {
             if (["1", "2", "3"].includes(chave1)) {
-                // Nova estrutura: curso -> ano -> semestre -> turno
                 const ano = `${chave1}º Ano`;
                 Object.entries(conteudo1).forEach(([semestre, turnos]) => {
                     if (Array.isArray(turnos)) return;
@@ -460,7 +484,6 @@ function exportarTodosHorariosCSV() {
                     });
                 });
             } else {
-                // Compatibilidade com registros antigos sem nível de ano
                 const semestre = chave1;
                 if (Array.isArray(conteudo1)) return;
                 Object.entries(conteudo1).forEach(([turno, aulas]) => {

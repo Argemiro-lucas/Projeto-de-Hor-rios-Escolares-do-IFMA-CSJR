@@ -49,29 +49,41 @@
 
     <div id="dashboardContainer" style="display:none;">
         
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <h3>Portal SUAP</h3>
-                <small>Matrícula: <span id="dashMatricula"></span></small><br>
-                <small>Perfil: <span id="dashPerfil"></span></small>
-            </div>
-            
-            <nav class="sidebar-menu">
-                <a href="#" class="menu-item active" data-target="aluno">
-                    📊 Meu Horário
-                </a>
-                <a href="#" class="menu-item" data-target="professor">
-                    👨‍🏫 Painel Professor
-                </a>
-                <a href="#" class="menu-item" data-target="servidor">
-                    ⚙️ Painel Servidor
-                </a>
-            </nav>
+        <aside class="sidebar recolhida" id="sidebar">
+    <div class="sidebar-topo">
+        <span class="sidebar-titulo">Portal SUAP</span>
+        <button type="button" id="btnToggleSidebar" class="btn-toggle-sidebar" title="Expandir/Recolher menu" aria-label="Expandir ou recolher menu">
+            ☰
+        </button>
+    </div>
 
-            <div class="sidebar-footer">
-                <button id="btnSair" class="btn-sidebar-sair">Sair do Sistema</button>
-            </div>
-        </aside>
+    <div class="sidebar-info">
+        <p>Matrícula: <strong id="dashMatricula"></strong></p>
+        <p>Perfil: <strong id="dashPerfil"></strong></p>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a href="index.html" class="menu-item ativo" title="Meu Horário">
+            <span class="icone">📊</span>
+            <span class="texto-link">Meu Horário</span>
+        </a>
+        <a href="professor.html" class="menu-item" title="Painel Professor">
+            <span class="icone">🧑‍🏫</span>
+            <span class="texto-link">Painel Professor</span>
+        </a>
+        <a href="adm.html" class="menu-item" title="Painel Servidor">
+            <span class="icone">⚙️</span>
+            <span class="texto-link">Painel Servidor</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-rodape">
+        <button type="button" id="btnSair" class="btn-sair" title="Sair do Sistema">
+            <span class="icone">🚪</span>
+            <span class="texto-link">Sair do Sistema</span>
+        </button>
+    </div>
+</aside>
 
         <main class="content-area">
             <section class="filtro-secao" aria-label="Filtrar grade de horários">

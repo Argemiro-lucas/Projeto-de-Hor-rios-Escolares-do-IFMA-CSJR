@@ -77,6 +77,9 @@ function verificarAcesso(perfilEsperado) {
 /**
  * Configura o botão "Sair" e a navegação do menu lateral em todas as páginas.
  */
+/**
+ * Configura o botão "Sair" e a navegação do menu lateral em todas as páginas.
+ */
 function configurarBotaoSair() {
     const btnSair = document.getElementById('btnSair');
     if (btnSair) {
@@ -86,26 +89,36 @@ function configurarBotaoSair() {
         });
     }
 
-    // Configura cliques do menu lateral usando localStorage
     const itensMenu = document.querySelectorAll('.menu-item');
     itensMenu.forEach(item => {
         item.addEventListener('click', function (e) {
-            e.preventDefault();
             const targetPainel = this.getAttribute('data-target');
+            const href = this.getAttribute('href') || '';
             const sessao = obterSessao();
             const perfilUsuario = sessao ? sessao.perfil : null;
 
-            if (targetPainel === 'aluno') {
+            // Identifica o destino pelo data-target OU pelo href
+            let destino = targetPainel;
+            if (!destino) {
+                if (href.includes('professor.html')) destino = 'professor';
+                else if (href.includes('adm.html')) destino = 'servidor';
+                else if (href.includes('index.html')) destino = 'aluno';
+            }
+
+            if (destino === 'aluno') {
+                e.preventDefault();
                 if (!window.location.pathname.endsWith('index.html') && window.location.pathname !== '/') {
                     window.location.href = 'index.html';
                 }
-            } else if (targetPainel === 'professor') {
+            } else if (destino === 'professor') {
+                e.preventDefault();
                 if (perfilUsuario === 'Professor' || perfilUsuario === 'Servidor') {
                     window.location.href = 'professor.html';
                 } else {
                     alert('Acesso negado: Este painel é restrito para Professores.');
                 }
-            } else if (targetPainel === 'servidor') {
+            } else if (destino === 'servidor') {
+                e.preventDefault();
                 if (perfilUsuario === 'Servidor') {
                     window.location.href = 'adm.html';
                 } else {
@@ -115,3 +128,28 @@ function configurarBotaoSair() {
         });
     });
 }
+// =========================================================================
+// CONTROLE DA BARRA LATERAL RETRÁTIL (SIDEBAR TIPO GEMINI)
+// =========================================================================
+function inicializarSidebarRetratil() {
+    const sidebar = document.getElementById("sidebar");
+    const btnToggle = document.getElementById("btnToggleSidebar");
+
+    if (!sidebar || !btnToggle) return;
+
+    // Lembra se o usuário deixou aberta ou recolhida (padrão: recolhida)
+    const estadoSalvo = localStorage.getItem("sidebar_recolhida");
+    if (estadoSalvo === "false") {
+        sidebar.classList.remove("recolhida");
+    } else {
+        sidebar.classList.add("recolhida");
+    }
+
+    btnToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("recolhida");
+        const estaRecolhida = sidebar.classList.contains("recolhida");
+        localStorage.setItem("sidebar_recolhida", String(estaRecolhida));
+    });
+}
+
+document.addEventListener("DOMContentLoaded", inicializarSidebarRetratil);

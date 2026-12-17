@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONTROLE DE VERSÃO E SEED DA GRADE OFICIAL (IFMA SJR - 2026.2)
 // =========================================================================
-const VERSAO_BANCO_OFICIAL = "2026.2_OFICIAL_POR_ANO_V1";
+const VERSAO_BANCO_OFICIAL = "2026.2_OFICIAL_CONTRATURNOS_V2";
 
 // Remove qualquer rastro de usuários simulados antigos do navegador
 localStorage.removeItem('usuariosSimulados');
@@ -84,7 +84,7 @@ const professoresIFMAPadrao = [
 ];
 
 // =========================================================================
-// 2. GRADE HORÁRIA OFICIAL 2026.2 SEPARADA POR CURSO, ANO (1º, 2º, 3º) E TURNO
+// 2. GRADE HORÁRIA OFICIAL 2026.2 (TURNO REGULAR + CONTRATURNOS)
 // =========================================================================
 const bancoHorariosPadrao = {
     informatica: {
@@ -140,7 +140,25 @@ const bancoHorariosPadrao = {
                         sex: "História 1<span class='professor'>Aretusa (Sala 04)</span>"
                     }
                 ],
-                tarde: [],
+                // Contraturno Vespertino (TIA 1º Ano)
+                tarde: [
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "-",
+                        ter: "Educação Física 1 [Contraturno]<span class='professor'>Adriana (Sala 09)</span>",
+                        qua: "-",
+                        qui: "-",
+                        sex: "-"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "-",
+                        ter: "Educação Física 1 [Contraturno]<span class='professor'>Adriana (Sala 09)</span>",
+                        qua: "-",
+                        qui: "-",
+                        sex: "-"
+                    }
+                ],
                 noite: []
             },
             proximo: { manha: [], tarde: [], noite: [] },
@@ -148,7 +166,25 @@ const bancoHorariosPadrao = {
         },
         "2": {
             atual: {
-                manha: [],
+                // Contraturno Matutino (TIA 2º Ano)
+                manha: [
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "-",
+                        ter: "-",
+                        qua: "Educação Física 2 [Contraturno]<span class='professor'>Adriana (Sala 09)</span>",
+                        qui: "-",
+                        sex: "-"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "-",
+                        ter: "-",
+                        qua: "Educação Física 2 [Contraturno]<span class='professor'>Adriana (Sala 09)</span>",
+                        qui: "-",
+                        sex: "-"
+                    }
+                ],
                 tarde: [
                     {
                         hora: "13:10 - 14:00",
@@ -267,7 +303,25 @@ const bancoHorariosPadrao = {
     adm: {
         "1": {
             atual: {
-                manha: [],
+                // Contraturno Matutino (TAI 1º Ano)
+                manha: [
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "-",
+                        ter: "-",
+                        qua: "-",
+                        qui: "Educação Física 1 [Contraturno]<span class='professor'>Wellyza (Sala 09)</span>",
+                        sex: "-"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "-",
+                        ter: "-",
+                        qua: "-",
+                        qui: "Educação Física 1 [Contraturno]<span class='professor'>Wellyza (Sala 09)</span>",
+                        sex: "-"
+                    }
+                ],
                 tarde: [
                     {
                         hora: "13:10 - 14:00",
@@ -400,7 +454,25 @@ const bancoHorariosPadrao = {
                         sex: "Gestão de Pessoas<span class='professor'>Virginia (Sala 05)</span>"
                     }
                 ],
-                tarde: [],
+                // Contraturno Vespertino (TAI 2º Ano)
+                tarde: [
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "-",
+                        ter: "-",
+                        qua: "-",
+                        qui: "Educação Física 2 [Contraturno]<span class='professor'>Bruna (Sala 09)</span>",
+                        sex: "-"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "-",
+                        ter: "-",
+                        qua: "-",
+                        qui: "Educação Física 2 [Contraturno]<span class='professor'>Bruna (Sala 09)</span>",
+                        sex: "-"
+                    }
+                ],
                 noite: []
             },
             proximo: { manha: [], tarde: [], noite: [] },
@@ -408,7 +480,25 @@ const bancoHorariosPadrao = {
         },
         "3": {
             atual: {
-                manha: [],
+                // Contraturno Matutino (TAI 3º Ano)
+                manha: [
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "-",
+                        ter: "Educação Física 2 [Contraturno]<span class='professor'>Wellyza (Sala 09)</span>",
+                        qua: "-",
+                        qui: "-",
+                        sex: "-"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "-",
+                        ter: "Educação Física 2 [Contraturno]<span class='professor'>Wellyza (Sala 09)</span>",
+                        qua: "-",
+                        qui: "-",
+                        sex: "-"
+                    }
+                ],
                 tarde: [
                     {
                         hora: "13:10 - 14:00",
@@ -524,25 +614,26 @@ const bancoHorariosPadrao = {
                         sex: "Modelagem 3D<span class='professor'>Artur (Laboratório 1)</span>"
                     }
                 ],
+                // Contraturno Vespertino (TJD 2º Ano)
                 tarde: [
                     {
                         hora: "14:00 - 14:50",
-                        seg: "História 2<span class='professor'>Fábia Holanda (Sala 09)</span>",
+                        seg: "História 2 [Contraturno]<span class='professor'>Fábia Holanda (Sala 09)</span>",
                         ter: "-", qua: "-", qui: "-", sex: "-"
                     },
                     {
                         hora: "14:50 - 15:40",
-                        seg: "História 2<span class='professor'>Fábia Holanda (Sala 09)</span>",
+                        seg: "História 2 [Contraturno]<span class='professor'>Fábia Holanda (Sala 09)</span>",
                         ter: "-", qua: "-", qui: "-", sex: "-"
                     },
                     {
                         hora: "16:00 - 16:50",
-                        seg: "Educação Física 2<span class='professor'>Natália (Sala 09)</span>",
+                        seg: "Educação Física 2 [Contraturno]<span class='professor'>Natália (Sala 09)</span>",
                         ter: "-", qua: "-", qui: "-", sex: "-"
                     },
                     {
                         hora: "16:50 - 17:40",
-                        seg: "Educação Física 2<span class='professor'>Natália (Sala 09)</span>",
+                        seg: "Educação Física 2 [Contraturno]<span class='professor'>Natália (Sala 09)</span>",
                         ter: "-", qua: "-", qui: "-", sex: "-"
                     }
                 ],
@@ -603,12 +694,13 @@ const bancoHorariosPadrao = {
                         sex: "Química 3<span class='professor'>Meirinalva (Sala 02)</span>"
                     }
                 ],
+                // Contraturno Vespertino (TJD 3º Ano)
                 tarde: [
                     {
                         hora: "14:00 - 14:50",
                         seg: "-",
                         ter: "-",
-                        qua: "Educação Física 2<span class='professor'>Natália (Sala 09)</span>",
+                        qua: "Educação Física 2 [Contraturno]<span class='professor'>Natália (Sala 09)</span>",
                         qui: "-",
                         sex: "-"
                     },
@@ -616,7 +708,7 @@ const bancoHorariosPadrao = {
                         hora: "14:50 - 15:40",
                         seg: "-",
                         ter: "-",
-                        qua: "Educação Física 2<span class='professor'>Natália (Sala 09)</span>",
+                        qua: "Educação Física 2 [Contraturno]<span class='professor'>Natália (Sala 09)</span>",
                         qui: "-",
                         sex: "-"
                     }
@@ -681,7 +773,25 @@ const bancoHorariosPadrao = {
                         sex: "Espanhol<span class='professor'>Keylla Lima (Sala 06)</span>"
                     }
                 ],
-                tarde: [],
+                // Contraturno Vespertino (TEA 1º Ano)
+                tarde: [
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "-",
+                        ter: "-",
+                        qua: "-",
+                        qui: "-",
+                        sex: "Prática de Laboratório [Contraturno]<span class='professor'>Marcos (Sala 09)</span>"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "-",
+                        ter: "-",
+                        qua: "-",
+                        qui: "-",
+                        sex: "Prática de Laboratório [Contraturno]<span class='professor'>Marcos (Sala 09)</span>"
+                    }
+                ],
                 noite: []
             },
             proximo: { manha: [], tarde: [], noite: [] },
@@ -689,7 +799,25 @@ const bancoHorariosPadrao = {
         },
         "2": {
             atual: {
-                manha: [],
+                // Contraturno Matutino (TEA 2º Ano)
+                manha: [
+                    {
+                        hora: "08:50 - 09:40",
+                        seg: "-",
+                        ter: "-",
+                        qua: "-",
+                        qui: "-",
+                        sex: "Educação Física 2 [Contraturno]<span class='professor'>Wellyza (Sala 09)</span>"
+                    },
+                    {
+                        hora: "10:00 - 10:50",
+                        seg: "-",
+                        ter: "-",
+                        qua: "-",
+                        qui: "-",
+                        sex: "Educação Física 2 [Contraturno]<span class='professor'>Wellyza (Sala 09)</span>"
+                    }
+                ],
                 tarde: [
                     {
                         hora: "13:10 - 14:00",
@@ -797,7 +925,25 @@ const bancoHorariosPadrao = {
                         sex: "Matemática 3<span class='professor'>Ronald (Sala 03)</span>"
                     }
                 ],
-                tarde: [],
+                // Contraturno Vespertino (TEA 3º Ano)
+                tarde: [
+                    {
+                        hora: "14:00 - 14:50",
+                        seg: "-",
+                        ter: "-",
+                        qua: "Prática Profissional II [Contraturno]<span class='professor'>Torreão (Sala 09)</span>",
+                        qui: "-",
+                        sex: "-"
+                    },
+                    {
+                        hora: "14:50 - 15:40",
+                        seg: "-",
+                        ter: "-",
+                        qua: "Prática Profissional II [Contraturno]<span class='professor'>Torreão (Sala 09)</span>",
+                        qui: "-",
+                        sex: "-"
+                    }
+                ],
                 noite: []
             },
             proximo: { manha: [], tarde: [], noite: [] },
@@ -825,7 +971,7 @@ if (dadosSalvos) {
 }
 
 // =========================================================================
-// 4. RENDERIZAÇÃO DA TABELA DE HORÁRIOS (POR CURSO, ANO, SEMESTRE E TURNO)
+// 4. RENDERIZAÇÃO DA TABELA DE HORÁRIOS (TURNO REGULAR + CONTRATURNO ABAIXO)
 // =========================================================================
 const turnoPadraoPorCursoAno = {
     informatica: { "1": "manha", "2": "tarde", "3": "tarde" },
@@ -869,13 +1015,11 @@ function aplicarTurnoAutomatico() {
 }
 
 function obterLinhasPorAno(dadosBanco, curso, ano, semestre, turno) {
-    // Estrutura nova hierárquica: bancoHorarios[curso][ano][semestre][turno]
     const dadosAnoSemestre = dadosBanco[curso]?.[ano]?.[semestre];
     if (dadosAnoSemestre) {
         return Array.isArray(dadosAnoSemestre) ? dadosAnoSemestre : (dadosAnoSemestre[turno] || []);
     }
 
-    // Fallback de compatibilidade para bases legadas sem subdivisão por ano
     if (ano === "1" && dadosBanco[curso]?.[semestre]) {
         const dadosLegado = dadosBanco[curso][semestre];
         return Array.isArray(dadosLegado) ? dadosLegado : (dadosLegado[turno] || []);
@@ -904,8 +1048,13 @@ function carregarTabelaHorarios(curso, ano, semestre, turno) {
     };
     const nomesTurnos = { manha: "Matutino", tarde: "Vespertino", noite: "Noturno" };
 
+    const turnoRegular = turnoPadraoPorCursoAno[curso]?.[ano];
+    const ehTurnoRegular = turnoRegular && turnoEfetivo === turnoRegular;
+    const ehContraturnoIsolado = turnoRegular && turnoEfetivo !== turnoRegular && turnoEfetivo !== "noite";
+
     if (tituloGrade) {
-        tituloGrade.textContent = `Horários e Disciplinas: ${nomesCursos[curso] || curso} — ${ano}º Ano — ${nomesSemestres[semestre] || semestre} (${nomesTurnos[turnoEfetivo] || turnoEfetivo})`;
+        const tag = ehContraturnoIsolado ? " [Contraturno]" : "";
+        tituloGrade.textContent = `Horários e Disciplinas: ${nomesCursos[curso] || curso} — ${ano}º Ano — ${nomesSemestres[semestre] || semestre} (${nomesTurnos[turnoEfetivo] || turnoEfetivo}${tag})`;
     }
 
     if (!corpoTabela) return;
@@ -913,10 +1062,10 @@ function carregarTabelaHorarios(curso, ano, semestre, turno) {
     corpoTabela.style.opacity = '0';
     corpoTabela.innerHTML = "";
 
-    // Recarrega sempre do localStorage caso o Servidor tenha acabado de editar
     const dadosAtuais = JSON.parse(localStorage.getItem('bancoHorarios') || 'null') || bancoHorarios;
     const linhas = obterLinhasPorAno(dadosAtuais, curso, ano, semestre, turnoEfetivo);
 
+    // 1. Renderiza os horários do turno selecionado
     if (Array.isArray(linhas) && linhas.length > 0) {
         linhas.forEach((linha, idx) => {
             const tr = document.createElement('tr');
@@ -925,7 +1074,32 @@ function carregarTabelaHorarios(curso, ano, semestre, turno) {
             corpoTabela.appendChild(tr);
         });
     } else {
-        corpoTabela.innerHTML = `<tr><td colspan="6" style="color: #666; padding: 22px;">O ${ano}º Ano deste curso não possui turmas regulares cadastradas neste turno/período em 2026.2.</td></tr>`;
+        const avisoTipo = ehContraturnoIsolado ? "aulas de contraturno" : "turmas regulares";
+        corpoTabela.innerHTML = `<tr><td colspan="6" style="color: #666; padding: 22px;">O ${ano}º Ano deste curso não possui ${avisoTipo} cadastradas neste turno/período em 2026.2.</td></tr>`;
+    }
+
+    // 2. Se estiver visualizando o turno regular, exibe o CONTRATURNO logo abaixo na mesma tabela
+    if (ehTurnoRegular) {
+        const turnoOposto = turnoEfetivo === "manha" ? "tarde" : "manha";
+        const linhasContraturno = obterLinhasPorAno(dadosAtuais, curso, ano, semestre, turnoOposto);
+
+        if (Array.isArray(linhasContraturno) && linhasContraturno.length > 0) {
+            const trSeparador = document.createElement('tr');
+            trSeparador.innerHTML = `
+                <td colspan="6" style="background: #fff3e0; color: #e65100; font-weight: bold; text-align: center; padding: 10px; border-top: 2px solid #ffb74d; border-bottom: 1px solid #ffcc80; letter-spacing: 0.5px;">
+                    ⏰ CONTRATURNO (${nomesTurnos[turnoOposto].toUpperCase()})
+                </td>
+            `;
+            corpoTabela.appendChild(trSeparador);
+
+            linhasContraturno.forEach((linha, idx) => {
+                const tr = document.createElement('tr');
+                tr.style.backgroundColor = "#fffaf2";
+                tr.style.animationDelay = `${(linhas.length + idx) * 0.04}s`;
+                tr.innerHTML = `<td><strong>${linha.hora}</strong></td><td class="materia">${linha.seg}</td><td class="materia">${linha.ter}</td><td class="materia">${linha.qua}</td><td class="materia">${linha.qui}</td><td class="materia">${linha.sex}</td>`;
+                corpoTabela.appendChild(tr);
+            });
+        }
     }
 
     requestAnimationFrame(() => {
