@@ -7,9 +7,9 @@
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/* Estado Inicial: Centraliza o Login e mantém fundo institucional verde */
+/* Estado Inicial: Centraliza o Login com gradiente SUAP IFMA */
 body {
-    background-color: #006633; 
+    background: linear-gradient(135deg, #0c7569 0%, #074e47 55%, #042f2c 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -20,8 +20,8 @@ body {
 
 /* Quando o dashboard ativa, alinha o conteúdo no topo, mas mantém o centro */
 body.dashboard-ativo {
-    align-items: flex-start;  
-    padding-top: 60px; 
+    align-items: flex-start;
+    padding-top: 60px;
 }
 
 /* Container do Login */
@@ -29,9 +29,9 @@ body.dashboard-ativo {
     display: flex;
     width: 100%;
     max-width: 950px;
-    background-color: transparent; 
+    background-color: transparent;
     gap: 60px;
-    align-items: center; 
+    align-items: center;
 }
 
 .left-side {
@@ -66,14 +66,14 @@ body.dashboard-ativo {
     margin-top: 25px;
     width: 100%;
     display: flex;
-    justify-content: flex-start; 
+    justify-content: flex-start;
 }
 
 .imagem img {
     width: 100%;
-    max-width: 420px; 
+    max-width: 420px;
     height: auto;
-    max-height: 320px; 
+    max-height: 320px;
     object-fit: contain;
     opacity: 0.95;
 }
@@ -87,12 +87,16 @@ body.dashboard-ativo {
 
 .login-box {
     width: 100%;
-    max-width: 320px;
-    background-color: transparent; 
+    max-width: 340px;
+    background-color: rgba(3, 45, 41, 0.55);
+    padding: 32px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 
 .login-box h1 {
-    color: #ffffff; 
+    color: #ffffff;
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 4px;
@@ -100,7 +104,7 @@ body.dashboard-ativo {
 }
 
 .subtitulo {
-    color: rgba(255, 255, 255, 0.7); 
+    color: rgba(255, 255, 255, 0.78);
     font-size: 13px;
     font-weight: normal;
     margin-bottom: 25px;
@@ -116,16 +120,16 @@ form label {
     color: #ffffff;
     font-size: 13px;
     font-weight: 600;
-    margin-bottom: -10px; 
+    margin-bottom: -10px;
 }
 
 form input {
     width: 100%;
     padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.3); 
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 4px;
     font-size: 14px;
-    color: #333333;
+    color: #2c3e50;
     background-color: #ffffff;
     height: 36px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -133,16 +137,16 @@ form input {
 }
 
 form input:focus {
-    border-color: #66afe9; 
-    box-shadow: 0 0 8px rgba(102, 175, 233, 0.6);
+    border-color: #00c49a;
+    box-shadow: 0 0 8px rgba(0, 196, 154, 0.5);
     outline: none;
 }
 
 form button {
     width: 100%;
-    background-color: #004d26; 
-    color: #ffffff;
-    border: 1px solid #00331a;
+    background-color: #00c49a;
+    color: #042f2c;
+    border: none;
     padding: 6px 12px;
     border-radius: 4px;
     font-size: 14px;
@@ -158,14 +162,14 @@ form button {
 }
 
 form button:hover {
-    background-color: #00331a;
+    background-color: #00a884;
 }
 
 .link {
     display: block;
-    text-align: left; 
+    text-align: left;
     margin-top: 15px;
-    color: #8ec3eb;
+    color: #4ce0c0;
     font-size: 13px;
     text-decoration: none;
     font-weight: 500;
@@ -183,13 +187,13 @@ form button:hover {
     display: none;
 }
 
-.logo-superior { 
-    position: fixed; 
-    top: 20px; 
-    left: 20px; 
-    max-width: 90px; 
-    height: auto; 
-    z-index: 10; 
+.logo-superior {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    max-width: 90px;
+    height: auto;
+    z-index: 10;
 }
 
 /* ==========================================================================
@@ -198,17 +202,17 @@ form button:hover {
 
 #dashboardContainer {
     width: 100%;
-    max-width: 950px; 
+    max-width: 950px;
     margin: 0 auto;
     display: none;
 }
 
 .dash-header {
-    background-color: #004d26; 
+    background-color: #07443e;
     padding: 18px 24px;
-    border-radius: 12px; 
+    border-radius: 12px;
     margin-bottom: 20px;
-    border: 1px solid #00331a;
+    border: 1px solid #042f2c;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     display: flex;
     justify-content: space-between;
@@ -248,16 +252,16 @@ form button:hover {
     border-radius: 12px;
     margin-bottom: 20px;
     color: #ffffff;
-    display: block; 
+    display: block;
 }
 
 /* Caixa branca arredondada de Filtros */
-.filtro-secao { 
-    background-color: #ffffff; 
-    padding: 20px 24px; 
-    border-radius: 12px; 
-    border: 1px solid #e0e0e0; 
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
+.filtro-secao {
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 12px;
+    border: 1px solid #d1d7de;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -267,16 +271,16 @@ form button:hover {
 .filtro-secao label {
     font-size: 15px;
     font-weight: bold;
-    color: #333333;
+    color: #2c3e50;
 }
 
-.filtro-secao select { 
-    padding: 8px 16px; 
-    font-size: 14px; 
-    border-radius: 6px; 
-    border: 1px solid #cccccc; 
+.filtro-secao select {
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #d1d7de;
     background-color: #ffffff;
-    color: #333333;
+    color: #2c3e50;
     outline: none;
 }
 
@@ -284,15 +288,15 @@ form button:hover {
 .grade-container-branca {
     background-color: #ffffff;
     padding: 24px;
-    border-radius: 12px; 
-    border: 1px solid #e0e0e0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    border: 1px solid #d1d7de;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     margin-bottom: 30px;
 }
 
 #tituloGrade {
-    margin-bottom: 18px; 
-    color: #333333; 
+    margin-bottom: 18px;
+    color: #07443e;
     font-size: 16px;
     font-weight: bold;
 }
@@ -303,42 +307,42 @@ form button:hover {
 }
 
 /* Tabela de Horários */
-.tabela-horarios { 
-    width: 100%; 
-    border-collapse: collapse; 
-    background-color: #ffffff; 
-    border-radius: 8px; 
-    overflow: hidden; 
-    border: 1px solid #e0e0e0;
+.tabela-horarios {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #dce1e6;
 }
 
-.tabela-horarios th, .tabela-horarios td { 
-    padding: 14px; 
-    border: 1px solid #e0e0e0; 
-    text-align: center; 
-    font-size: 14px; 
+.tabela-horarios th, .tabela-horarios td {
+    padding: 14px;
+    border: 1px solid #dce1e6;
+    text-align: center;
+    font-size: 14px;
 }
 
-.tabela-horarios th { 
-    background-color: #2e7d32; 
-    color: #ffffff; 
+.tabela-horarios th {
+    background-color: #0b6b60;
+    color: #ffffff;
     font-weight: bold;
 }
 
-.tabela-horarios tr:nth-child(even) { 
-    background-color: #fcfcfc; 
+.tabela-horarios tr:nth-child(even) {
+    background-color: #f4f6f8;
 }
 
-.materia { 
-    font-weight: bold; 
-    color: #2e7d32; 
+.materia {
+    font-weight: bold;
+    color: #0b6b60;
 }
 
-.professor { 
-    font-size: 12px; 
-    color: #666666; 
-    display: block; 
-    margin-top: 4px; 
+.professor {
+    font-size: 12px;
+    color: #606f7b;
+    display: block;
+    margin-top: 4px;
     font-weight: normal;
 }
 
@@ -355,8 +359,8 @@ form button:hover {
    ========================================================================== */
 @media print {
     .sidebar,
-    .dash-header, 
-    .filtro-secao, 
+    .dash-header,
+    .filtro-secao,
     .btn-imprimir,
     .btn-sync,
     .sync-status,
@@ -401,14 +405,14 @@ form button:hover {
         border: 1px solid #000000 !important;
         color: #000000 !important;
     }
-    
+
     .materia {
         color: #000000 !important;
     }
 }
 
 /* ==========================================================================
-   INTERFACE DE MENU LATERAL RETRÁTIL (SIDEBAR TIPO GEMINI)
+   INTERFACE DE MENU LATERAL RETRÁTIL (SIDEBAR)
    ========================================================================== */
 
 body.dashboard-ativo {
@@ -418,14 +422,15 @@ body.dashboard-ativo {
     min-height: 100vh;
     padding: 0;
     overflow-x: hidden;
-    background-color: #f4f6f9;
+    background: #eaedf0;
+    background-color: var(--cor-fundo, #eaedf0);
 }
 
 /* Menu Lateral Esquerdo */
 .sidebar {
     width: 260px;
     height: 100vh;
-    background-color: var(--verde-escuro, #0f5c23);
+    background-color: var(--verde-escuro, #07443e);
     color: var(--branco, #ffffff);
     display: flex;
     flex-direction: column;
@@ -433,7 +438,7 @@ body.dashboard-ativo {
     top: 0;
     left: 0;
     z-index: 100;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.12);
     transition: width 0.25s ease;
     overflow: hidden;
 }
@@ -441,7 +446,7 @@ body.dashboard-ativo {
 .sidebar-topo,
 .sidebar-header {
     padding: 16px;
-    background-color: var(--verde-escuro-hover, #0b461b);
+    background-color: var(--verde-escuro-hover, #042f2c);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
@@ -501,7 +506,7 @@ body.dashboard-ativo {
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.88);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
@@ -512,15 +517,15 @@ body.dashboard-ativo {
 }
 
 .menu-item:hover {
-    background-color: var(--verde-escuro-hover, rgba(255, 255, 255, 0.15));
+    background-color: rgba(255, 255, 255, 0.14);
     color: #ffffff;
 }
 
 .menu-item.active,
 .menu-item.ativo {
     background-color: #ffffff;
-    color: var(--verde-escuro, #0f5c23);
-    border-left-color: #2ecc71;
+    color: var(--verde-escuro, #07443e);
+    border-left-color: #00c49a;
     font-weight: bold;
 }
 
@@ -572,7 +577,7 @@ body.dashboard-ativo #dashboardContainer {
 }
 
 /* ==========================================================================
-   ESTADO RECOLHIDO (INICIA ESCONDIDA, IGUAL AO GEMINI)
+   ESTADO RECOLHIDO
    ========================================================================== */
 .sidebar.recolhida {
     width: 68px;
@@ -658,14 +663,14 @@ body.dashboard-ativo .dash-header {
     display: block;
     font-size: 13px;
     font-weight: 600;
-    color: #333;
+    color: #ffffff;
     margin-bottom: 6px;
 }
 
 .input-group input {
     width: 100%;
     padding: 11px 12px;
-    border: 1px solid #ccc;
+    border: 1px solid #d1d7de;
     border-radius: 6px;
     font-size: 14px;
     box-sizing: border-box;
@@ -674,7 +679,7 @@ body.dashboard-ativo .dash-header {
 
 .input-group input:focus {
     outline: none;
-    border-color: #2e7d32;
+    border-color: #00c49a;
 }
 
 .checkbox-group {
@@ -683,24 +688,24 @@ body.dashboard-ativo .dash-header {
     gap: 8px;
     margin-bottom: 20px;
     font-size: 13px;
-    color: #555;
+    color: #e0f2f1;
 }
 
 .btn-entrar {
     width: 100%;
     padding: 12px;
-    background-color: #2e7d32;
-    color: #ffffff;
+    background-color: #00c49a;
+    color: #042f2c;
     border: none;
     border-radius: 6px;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
 .btn-entrar:hover {
-    background-color: #1b5e20;
+    background-color: #00a884;
 }
 
 .msg-erro {
@@ -714,20 +719,20 @@ body.dashboard-ativo .dash-header {
 }
 
 #atalhosLoginRapido {
-    border-top: 1px solid #e0e0e0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
 #atalhosLoginRapido div:first-child {
-    color: #666 !important;
+    color: #e0f2f1 !important;
 }
 
 .btn-quick-login {
-    background: #f1f8e9 !important;
-    color: #1b5e20 !important;
-    border: 1px solid #a5d6a7 !important;
+    background: #e0f2f1 !important;
+    color: #07443e !important;
+    border: 1px solid #00c49a !important;
     font-weight: 600;
 }
 
 .btn-quick-login:hover {
-    background: #dcedc8 !important;
+    background: #b2dfdb !important;
 }
