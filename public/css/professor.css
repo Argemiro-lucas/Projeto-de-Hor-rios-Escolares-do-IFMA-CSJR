@@ -4,17 +4,18 @@ body {
 }
 
 .mapa-salas-placeholder {
-    border: 2px dashed var(--cinza-borda);
-    border-radius: var(--borda-radius);
-    padding: var(--espaco-lg);
+    border: 2px dashed var(--cinza-borda, #d1d7de);
+    border-radius: var(--borda-radius, 10px);
+    padding: var(--espaco-lg, 24px);
     text-align: center;
-    color: var(--cinza-secundario);
+    color: var(--cinza-secundario, #606f7b);
     font-size: 14px;
+    background-color: #f5f7f9;
 }
 
 .btn-imprimir {
-    background-color: var(--verde-tabela);
-    color: var(--branco);
+    background-color: var(--verde-tabela, #0b6b60);
+    color: var(--branco, #ffffff);
     border: none;
     padding: 8px 16px;
     border-radius: 6px;
@@ -25,7 +26,7 @@ body {
 }
 
 .btn-imprimir:hover {
-    background-color: var(--verde-escuro-hover);
+    background-color: var(--verde-escuro-hover, #042f2c);
 }
 
 /* T4.3: ao imprimir, esconde tudo que não é a grade */
